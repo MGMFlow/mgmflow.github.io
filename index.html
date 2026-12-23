@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Project page for Your Research Project Title. Replace this description with a concise summary of your paper.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Research Project Title">
+  <meta property="og:description" content="A research project page. Replace this description with your paper summary.">
+  <meta property="og:image" content="assets/images/social-preview.svg">
+  <title>Your Research Project Title | Project Page</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="container hero__inner">
+      <!-- TODO 1: Replace the venue / year label. -->
+      <p class="eyebrow">CONFERENCE OR JOURNAL · 2026</p>
+
+      <!-- TODO 2: Replace the paper title. Use <em> for emphasis if needed. -->
+      <h1 class="project-title">Your Research Project Title Goes Here</h1>
+
+      <!-- TODO 3: Replace author names, links, and affiliation superscripts. -->
+      <p class="authors">
+        <a href="#authors">Author One</a><sup>1</sup>,
+        <a href="#authors">Author Two</a><sup>1,2</sup>,
+        <a href="#authors">Author Three</a><sup>2</sup>
+      </p>
+      <p class="affiliations" id="authors">
+        <span><sup>1</sup> Department / University One</span>
+        <span><sup>2</sup> Research Institute Two</span>
+      </p>
+
+      <!-- These buttons jump to the corresponding sections below. -->
+      <div class="resource-links" aria-label="Project resources">
+        <a class="resource-button" href="#paper">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.75h8l4 4v14.5H6z"/><path d="M14 2.75v4h4M9 12h6M9 15.5h6"/></svg>
+          <span>Paper</span>
+        </a>
+        <a class="resource-button" href="#code">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M14 4l-4 16"/></svg>
+          <span>Code</span>
+        </a>
+        <a class="resource-button" href="#demo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+          <span>Video</span>
+        </a>
+        <a class="resource-button" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 8h10M7 12h6M7 16h10M7 20h10"/><path d="M4 3v18"/></svg>
+          <span>BibTeX</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="section-nav" aria-label="Page sections">
+    <div class="container section-nav__inner">
+      <a href="#abstract">Abstract</a>
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#demo">Demo</a>
+      <a href="#bibtex">Citation</a>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="section section--lead" id="teaser">
+      <div class="container">
+        <figure class="figure figure--teaser">
+          <img src="assets/images/teaser-placeholder.svg" alt="Placeholder for the paper teaser figure">
+          <figcaption>Replace this image with the main teaser figure from your paper. A wide image works best.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="abstract">
+      <div class="container prose">
+        <h2>Abstract</h2>
+        <!-- TODO 4: Replace this guidance text with the exact abstract from your paper. -->
+        <p class="placeholder-copy">Add your paper abstract here. In a few concise sentences, explain the research problem, why it matters, the key idea of your approach, and the main findings. Do not publish placeholder text in the final version.</p>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="overview">
+      <div class="container prose">
+        <h2>Overview</h2>
+        <!-- TODO 5: Replace with a short, accessible explanation of the project. -->
+        <p class="placeholder-copy">Briefly introduce the motivation and the central insight of your work. This section is useful for readers who want to understand the contribution before studying the technical details.</p>
+        <figure class="figure">
+          <img src="assets/images/overview-placeholder.svg" alt="Placeholder for the project overview figure">
+          <figcaption>Overview figure — replace with a clear visual summary of the problem and proposed solution.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container prose">
+        <h2>Method</h2>
+        <!-- TODO 6: Describe the actual method. Keep the text aligned with the paper. -->
+        <p class="placeholder-copy">Describe the proposed method and its key components. Explain how information flows through the system and why each component is necessary.</p>
+        <figure class="figure">
+          <img src="assets/images/method-placeholder.svg" alt="Placeholder for the method architecture figure">
+          <figcaption>Method overview — replace with your original architecture or pipeline diagram.</figcaption>
+        </figure>
+        <div class="method-notes">
+          <article class="note-card">
+            <span class="note-card__number">01</span>
+            <h3>Component One</h3>
+            <p>Replace this text with the role of the first component.</p>
+          </article>
+          <article class="note-card">
+            <span class="note-card__number">02</span>
+            <h3>Component Two</h3>
+            <p>Replace this text with the role of the second component.</p>
+          </article>
+          <article class="note-card">
+            <span class="note-card__number">03</span>
+            <h3>Component Three</h3>
+            <p>Replace this text with the role of the third component.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="results">
+      <div class="container prose">
+        <h2>Experimental Results</h2>
+        <!-- TODO 7: Replace the placeholder figures and captions with real results. -->
+        <p class="placeholder-copy">Summarize the evaluation protocol and the most important findings. Include only results that are supported by your paper or supplementary material.</p>
+        <figure class="figure">
+          <img src="assets/images/results-placeholder.svg" alt="Placeholder for quantitative and qualitative results">
+          <figcaption>Results figure — replace with your quantitative tables, plots, and qualitative comparisons.</figcaption>
+        </figure>
+        <div class="result-grid">
+          <figure class="figure figure--small">
+            <img src="assets/images/result-detail-placeholder.svg" alt="Placeholder for an additional result figure">
+            <figcaption>Qualitative result / ablation study</figcaption>
+          </figure>
+          <figure class="figure figure--small">
+            <img src="assets/images/result-detail-placeholder.svg" alt="Placeholder for another result figure">
+            <figcaption>Additional comparison / analysis</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container prose">
+        <h2>Video Demonstration</h2>
+        <p class="placeholder-copy">Add a short project video to demonstrate the method, system, or results. For large videos, consider hosting the video externally and embedding it here.</p>
+        <div class="media-placeholder">
+          <img src="assets/images/video-placeholder.svg" alt="Video placeholder graphic">
+          <div class="media-placeholder__label">
+            <span class="play-mark" aria-hidden="true">▶</span>
+            <strong>Demo video placeholder</strong>
+            <span>See README.md to add your MP4 or YouTube video.</span>
+          </div>
+        </div>
+        <!--
+          To use a local MP4, replace the media-placeholder block above with:
+          <video class="demo-video" controls playsinline preload="metadata" poster="assets/images/teaser-placeholder.svg">
+            <source src="assets/videos/demo.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+
+          To embed YouTube, use the responsive iframe pattern described in README.md.
+        -->
+      </div>
+    </section>
+
+    <section class="section section--soft" id="paper">
+      <div class="container prose">
+        <h2>Paper</h2>
+        <div class="resource-card">
+          <div class="resource-card__icon" aria-hidden="true">PDF</div>
+          <div>
+            <h3>Full paper</h3>
+            <p>Place your paper PDF at <code>assets/papers/paper.pdf</code>, then change this card into a download link or embedded PDF viewer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="container prose">
+        <h2>Code and Data</h2>
+        <div class="resource-card">
+          <div class="resource-card__icon" aria-hidden="true">&lt;/&gt;</div>
+          <div>
+            <h3>Source code</h3>
+            <p>Replace this paragraph with the repository URL, implementation notes, and license information. If code is not public yet, state its availability accurately.</p>
+            <p><span class="inline-placeholder">TODO: add your GitHub repository URL</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="bibtex">
+      <div class="container prose">
+        <div class="section-heading-row">
+          <h2>BibTeX</h2>
+          <button class="copy-button" type="button" data-copy-bibtex>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>
+            <span>Copy BibTeX</span>
+          </button>
+        </div>
+        <!-- TODO 8: Replace the BibTeX entry with the exact citation from your paper. -->
+        <pre class="bibtex"><code id="bibtex-code">@inproceedings{yourpaper2026,
+  title     = {Your Research Project Title},
+  author    = {Author One and Author Two and Author Three},
+  booktitle = {Conference or Journal Name},
+  year      = {2026}
+}</code></pre>
+        <p class="copy-status" data-copy-status aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Your Research Group. All rights reserved.</p>
+      <p class="footer__credit">Academic project page inspired by the <a href="https://nerfies.github.io/" target="_blank" rel="noopener noreferrer">Nerfies</a> design tradition.</p>
+      <a class="back-to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
