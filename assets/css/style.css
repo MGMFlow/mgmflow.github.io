@@ -129,6 +129,8 @@ sup { position: relative; top: -0.1em; font-size: 0.7em; }
   font-size: 1.1rem; box-shadow: 0 5px 20px rgba(0,0,0,.18);
 }
 .demo-video { display: block; width: 100%; height: auto; margin-top: 24px; border-radius: var(--radius); background: #111; }
+.video-figure { max-width: 960px; margin-top: 26px; }
+.video-figure .demo-video { aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); box-shadow: var(--shadow); }
 
 .resource-card { display: flex; align-items: flex-start; gap: 18px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 .resource-card__icon {

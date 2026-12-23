@@ -41,6 +41,7 @@
       <a href="#abstract">Abstract</a>
       <a href="#overview">Overview</a>
       <a href="#method">Method</a>
+      <a href="#video">Video</a>
       <a href="#experiments">Experiments</a>
       <a href="#real-world">Real-World</a>
       <a href="#ablation">Ablation</a>
@@ -139,9 +140,25 @@
       </div>
     </section>
 
+    <section class="section section--soft" id="video">
+      <div class="container prose">
+        <p class="section-kicker">04 · VIDEO PRESENTATION</p>
+        <h2>Video Demonstration</h2>
+        <p>A narrated presentation of MGMFlow, introducing the motivation, multi-Gaussian flow-matching framework, entropy-guided adaptive sampling, and experimental evaluation.</p>
+
+        <figure class="figure video-figure">
+          <video class="demo-video" controls preload="metadata" playsinline poster="assets/images/mgmflow-architecture.webp" aria-label="MGMFlow research presentation video">
+            <source src="assets/videos/AAAI-video.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. Please use a modern browser to play this presentation.
+          </video>
+          <figcaption><strong>MGMFlow presentation.</strong> A single full-length video overview of the proposed method and its evaluation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="section section--soft" id="experiments">
       <div class="container prose">
-        <p class="section-kicker">04 · SIMULATION EVALUATION</p>
+        <p class="section-kicker">05 · SIMULATION EVALUATION</p>
         <h2>Simulation Experiments</h2>
         <p>We evaluate MGMFlow on 12 manipulation tasks across two benchmarks: four tasks from RoboMimic and eight tasks from MimicGen. The benchmark suite covers pick-and-place, contact-rich assembly, and longer-horizon manipulation scenarios.</p>
 
@@ -195,7 +212,7 @@
 
     <section class="section" id="real-world">
       <div class="container prose">
-        <p class="section-kicker">05 · PHYSICAL ROBOT EXPERIMENTS</p>
+        <p class="section-kicker">06 · PHYSICAL ROBOT EXPERIMENTS</p>
         <h2>Real-World Manipulation</h2>
         <p>We further evaluate MGMFlow on three physical manipulation tasks using a 6-DOF PIPER robotic arm, a two-finger gripper, a third-person RealSense D435 camera, and a wrist-mounted RealSense D435 camera.</p>
 
@@ -231,7 +248,7 @@
 
     <section class="section section--soft" id="ablation">
       <div class="container prose">
-        <p class="section-kicker">06 · COMPONENT ANALYSIS</p>
+        <p class="section-kicker">07 · COMPONENT ANALYSIS</p>
         <h2>Ablation Studies</h2>
         <p>The ablation experiments examine the contribution of the multi-Gaussian representation, entropy-guided adaptive sampling, demonstration quantity, and the number of Gaussian components.</p>
 
@@ -278,7 +295,7 @@
 
     <section class="section" id="conclusion">
       <div class="container prose">
-        <p class="section-kicker">07 · CONCLUSION</p>
+        <p class="section-kicker">08 · CONCLUSION</p>
         <h2>Conclusion</h2>
         <p>MGMFlow combines a dynamic Gaussian-mixture representation with entropy-guided adaptive sampling to address mode averaging in efficient flow-matching policies for robot manipulation. By retaining multiple action modes and selecting between mean-oriented and mode-oriented inference according to distributional uncertainty, MGMFlow supports coherent few-step action generation. Evaluations across 12 simulation tasks and three real-world manipulation tasks demonstrate a favorable balance among task performance, inference efficiency, and physical execution.</p>
       </div>

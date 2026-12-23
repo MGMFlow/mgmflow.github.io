@@ -69,3 +69,8 @@ GitHub Pages will automatically publish the new version after the commit. The cu
 ## Notes on research content
 
 All quantitative values and technical descriptions on the page are transcribed or summarized from the supplied MGMFlow manuscript. The paper figures used on the page are cropped from the manuscript PDF. No conference or journal acceptance is claimed because the supplied PDF identifies itself as a preprint submitted to Elsevier.
+
+
+## Video presentation
+
+The MGMFlow presentation video is stored at `assets/videos/AAAI-video.mp4` and is embedded in the page under the **Video Demonstration** section. To replace it, upload a new MP4 using the same filename and path, or update the `<source>` path in `index.html`.
