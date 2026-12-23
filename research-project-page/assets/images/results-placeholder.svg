@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc">
-  <title id="title">Results figure placeholder</title><desc id="desc">Neutral placeholder panels for actual plots and result tables.</desc>
-  <rect width="1400" height="650" rx="20" fill="#f5f8fa"/>
-  <g fill="#fff" stroke="#cbd6df" stroke-width="3"><rect x="70" y="70" width="600" height="490" rx="18"/><rect x="730" y="70" width="600" height="490" rx="18"/></g>
-  <g stroke="#d4dde5" stroke-width="3"><path d="M145 455V175M145 455h455M805 455V175M805 455h455"/></g>
-  <g fill="none" stroke="#7d9bb1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="m180 390 85-75 90 30 90-110 90-30"/><path d="m840 400 85-55 90-95 90 35 90-125"/></g>
-  <g fill="#55748b" font-family="Arial,sans-serif" text-anchor="middle" font-size="28" font-weight="700"><text x="370" y="125">QUANTITATIVE RESULTS</text><text x="1030" y="125">QUALITATIVE RESULTS</text></g>
-  <g fill="#8a98a4" font-family="Arial,sans-serif" text-anchor="middle" font-size="20"><text x="370" y="525">Replace with real plots / table</text><text x="1030" y="525">Replace with real comparisons</text></g>
-</svg>

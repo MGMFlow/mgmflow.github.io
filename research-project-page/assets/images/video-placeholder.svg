@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
-  <title id="title">Video placeholder</title><desc id="desc">Neutral background for a research demonstration video.</desc>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7edf2"/><stop offset="1" stop-color="#d8e2ea"/></linearGradient></defs>
-  <rect width="1280" height="720" fill="url(#g)"/>
-  <g fill="none" stroke="#aabac7" stroke-width="3"><rect x="180" y="130" width="920" height="460" rx="24"/><path d="M230 500 430 320l140 110 160-170 320 240"/></g>
-  <circle cx="640" cy="360" r="68" fill="#fff" opacity=".8"/>
-  <path d="m620 320 64 40-64 40z" fill="#5f7d94"/>
-  <text x="640" y="625" text-anchor="middle" fill="#718697" font-family="Arial,sans-serif" font-size="25">ADD YOUR PROJECT VIDEO</text>
-</svg>

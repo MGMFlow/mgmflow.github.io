@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
-  <title id="title">Additional result placeholder</title><desc id="desc">Neutral grid placeholder for an additional experimental figure.</desc>
-  <rect width="900" height="520" rx="18" fill="#f1f5f8"/>
-  <g fill="#fff" stroke="#c8d5df" stroke-width="3"><rect x="65" y="65" width="235" height="150" rx="12"/><rect x="332" y="65" width="235" height="150" rx="12"/><rect x="599" y="65" width="235" height="150" rx="12"/><rect x="65" y="245" width="235" height="150" rx="12"/><rect x="332" y="245" width="235" height="150" rx="12"/><rect x="599" y="245" width="235" height="150" rx="12"/></g>
-  <g fill="#71899c" font-family="Arial,sans-serif" text-anchor="middle" font-size="24" font-weight="700"><text x="450" y="465">ADDITIONAL EXPERIMENT FIGURE</text></g>
-</svg>
