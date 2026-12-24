@@ -1,313 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MGMFlow — Multi-Gaussian Mixture Flow Matching">
-  <meta property="og:description" content="A multimodal flow-matching policy for efficient and robust visuomotor robot manipulation.">
-  <meta property="og:image" content="assets/images/social-preview.svg">
-  <title>MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</title>
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <title>MGMFlow — Multi-Gaussian Mixture Flow Matching</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
   <header class="hero" id="top">
-    <div class="container hero__inner">
-      <p class="eyebrow">VISUOMOTOR ROBOT MANIPULATION · FLOW MATCHING</p>
-      <h1 class="project-title"><span class="title-accent">MGMFlow:</span> Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</h1>
-
-      <p class="authors">
-        <span>Yifu He<sup>a</sup></span>,
-        <span>Shiwen Meng<sup>a</sup></span>,
-        <span>Chen Li<sup>a</sup></span>,
-        <span>Xinhui Li<sup>a</sup></span>,
-        <span>Zan Gao<sup>a,b,*</sup></span>
-      </p>
-      <div class="affiliations" id="authors">
-        <span><sup>a</sup> Key Laboratory of Computer Vision and System, Ministry of Education, Tianjin University of Technology, Tianjin 300384, China</span>
-        <span><sup>b</sup> Shandong Artificial Intelligence Institute, Qilu University of Technology (Shandong Academy of Sciences), Jinan 250014, Shandong, China</span>
-        <span class="corresponding-note">* Corresponding author</span>
-      </div>
+    <div class="container">
+      <p class="eyebrow">ROBOT MANIPULATION · FLOW MATCHING</p>
+      <h1>MGMFlow</h1>
+      <p class="hero-subtitle">Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</p>
     </div>
   </header>
 
-  <nav class="section-nav" aria-label="Page sections">
-    <div class="container section-nav__inner">
-      <a href="#abstract">Abstract</a>
-      <a href="#overview">Overview</a>
-      <a href="#method">Method</a>
-      <a href="#video">Video</a>
-      <a href="#experiments">Experiments</a>
-      <a href="#real-world">Real-World</a>
-      <a href="#ablation">Ablation</a>
-      <a href="#conclusion">Conclusion</a>
-    </div>
-  </nav>
-
-  <main id="main-content">
-    <section class="section section--lead" id="teaser">
-      <div class="container">
-        <figure class="figure figure--teaser">
-          <img src="assets/images/mgmflow-architecture.webp" alt="MGMFlow architecture showing multimodal visual and proprioceptive feature fusion, Gaussian mixture target parameterization, joint training losses, and entropy-guided adaptive inference.">
-          <figcaption><strong>Overview of MGMFlow.</strong> Historical RGB observations and robot states are encoded and fused. The policy predicts Gaussian-mixture parameters for multimodal target-flow representation, while entropy-guided adaptive sampling selects between a smooth mixture mean and a coherent dominant mode during inference.</figcaption>
-        </figure>
-      </div>
+  <main class="container">
+    <section class="section video-section" id="video">
+      <h2>Video Presentation</h2>
+      <video class="presentation-video" controls preload="metadata" playsinline poster="assets/images/mgmflow-architecture.webp">
+        <source src="assets/videos/presentation.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
     </section>
 
     <section class="section" id="abstract">
-      <div class="container prose">
-        <p class="section-kicker">01 · ABSTRACT</p>
-        <h2>Abstract</h2>
-        <p>Efficient and robust visuomotor control is crucial for robotic manipulation. Flow matching learns continuous velocity fields and admits few-step integration, which is attractive for real-time closed-loop control compared with iterative diffusion sampling. However, when demonstrations are complex, suboptimal, or multimodal, standard flow-matching policies often suffer from the mode-averaging problem, where the model interpolates among incompatible expert behaviors by a single conditional mean, and task performance degrades. To address this limitation, we propose <strong>MGMFlow</strong>, a novel multi-Gaussian mixture flow matching framework, that reparameterizes multimodal flow targets as a Gaussian mixture over expert actions. MGMFlow predicts dynamic Gaussian mixture parameters, including mixture weights, component means, and covariances, with the goal to keep multiple coherent modes explicit instead of collapsing them into one average along denoising trajectories. At inference, we further introduce an entropy-guided adaptive sampling mechanism. When the uncertainty of the action distribution is low, the policy follows the mixture mean to preserve smooth and consistent execution trajectories. Conversely, when uncertainty is high, reflecting multimodal decision divergence, it switches to an optimal mode and samples a single coherent path, thereby effectively mitigating execution failures caused by mode averaging. We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct 3 real-world experiments to validate its effectiveness in physical environments. Extensive simulation results demonstrate that MGMFlow not only effectively captures complex multimodal distributions but also achieves significant improvements in both action inference efficiency and the overall task success rate.</p>
-        <div class="keyword-row" aria-label="Keywords">
-          <span>Robot manipulation</span>
-          <span>Flow matching</span>
-          <span>Imitation learning</span>
-          <span>Multimodal policies</span>
-          <span>Adaptive sampling</span>
-        </div>
-      </div>
+      <h2>Abstract</h2>
+      <p>Efficient and robust visuomotor control is crucial for robotic manipulation. Flow matching learns continuous velocity fields and admits few-step integration, which is attractive for real-time closed-loop control compared with iterative diffusion sampling. However, when demonstrations are complex, suboptimal, or multimodal, standard flow-matching policies often suffer from the mode-averaging problem, where the model interpolates among incompatible expert behaviors by a single conditional mean, and task performance degrades. To address this limitation, we propose MGMFlow, a novel multi-Gaussian mixture flow matching framework, that reparameterizes multimodal flow targets as a Gaussian mixture over expert actions. MGMFlow predicts dynamic Gaussian mixture parameters, including mixture weights, component means, and covariances, with the goal to keep multiple coherent modes explicit instead of collapsing them into one average along denoising trajectories. At inference, we further introduce an entropy-guided adaptive sampling mechanism. When the uncertainty of the action distribution is low, the policy follows the mixture mean to preserve smooth and consistent execution trajectories. Conversely, when uncertainty is high, reflecting multimodal decision divergence, it switches to an optimal mode and samples a single coherent path, thereby effectively mitigating execution failures caused by mode averaging. We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct 3 real-world experiments to validate its effectiveness in physical environments. Extensive simulation results demonstrate that MGMFlow not only effectively captures complex multimodal distributions but also achieves significant improvements in both action inference efficiency and the overall task success rate.</p>
     </section>
 
-    <section class="section section--soft" id="overview">
-      <div class="container prose">
-        <p class="section-kicker">02 · MOTIVATION</p>
-        <h2>Why MGMFlow?</h2>
-        <p>Robotic demonstrations can contain several valid ways to complete the same task. A conventional deterministic flow-matching policy may average incompatible action modes, producing an interpolated action that does not correspond to any coherent expert behavior. Meanwhile, iterative diffusion sampling can be too expensive for high-frequency closed-loop control.</p>
-
-        <div class="challenge-grid">
-          <article class="challenge-card">
-            <span class="card-index">01</span>
-            <h3>Inference latency</h3>
-            <p>Iterative generative policies often require many network evaluations, limiting their use in responsive robot control.</p>
-          </article>
-          <article class="challenge-card">
-            <span class="card-index">02</span>
-            <h3>Mode averaging</h3>
-            <p>A single conditional mean can fall between distinct expert actions and fail to preserve a valid manipulation strategy.</p>
-          </article>
-          <article class="challenge-card">
-            <span class="card-index">03</span>
-            <h3>Ambiguous decisions</h3>
-            <p>At multimodal decision points, few-step inference needs to choose a coherent mode rather than average incompatible directions.</p>
-          </article>
-        </div>
-
-        <h3 class="subheading">Core contributions</h3>
-        <ol class="contribution-list">
-          <li><strong>Multi-Gaussian flow representation.</strong> MGMFlow reparameterizes flow-matching targets with dynamic Gaussian mixtures to preserve multiple modes in complex expert demonstrations.</li>
-          <li><strong>Entropy-guided adaptive sampling.</strong> A training-free uncertainty mechanism switches between mixture-mean prediction and dominant-mode prediction according to the entropy of the predicted mixture weights.</li>
-          <li><strong>Broad evaluation.</strong> The method is evaluated on 12 simulation tasks from RoboMimic and MimicGen, together with three real-world robotic manipulation tasks.</li>
-        </ol>
-      </div>
+    <section class="section" id="framework">
+      <h2>MGMFlow Framework</h2>
+      <figure class="framework-figure">
+        <img src="assets/images/mgmflow-architecture.webp" alt="MGMFlow framework: multimodal feature extraction, multi-Gaussian reparameterization, training objectives, and entropy-guided adaptive sampling.">
+        <figcaption>Overview of the MGMFlow architecture.</figcaption>
+      </figure>
     </section>
 
-    <section class="section" id="method">
-      <div class="container prose">
-        <p class="section-kicker">03 · APPROACH</p>
-        <h2>Method</h2>
-        <p>MGMFlow jointly addresses multimodal representation and inference-time mode selection. The architecture combines visual, proprioceptive, and temporal context; predicts a Gaussian mixture over target actions; and uses mixture entropy to adapt the inference trajectory.</p>
-
-        <div class="method-stack">
-          <article class="method-block">
-            <div class="method-block__heading"><span class="card-index">01</span><h3>Multimodal feature extraction and spatial-temporal fusion</h3></div>
-            <p>Historical RGB frames are stacked and encoded by a Vision Transformer. Robot proprioceptive state is embedded by a separate MLP, while flow time is represented with a sinusoidal positional embedding. A state-conditioned spatial compression module extracts task-relevant visual information. The temporal, compressed visual, and visual features are concatenated and passed through a shared residual MLP.</p>
-            <div class="mini-flow" aria-label="Feature fusion pipeline">
-              <span>RGB history</span><b>+</b><span>Robot state</span><b>+</b><span>Flow time</span><b>→</b><span class="mini-flow__result">Joint multimodal feature</span>
-            </div>
-          </article>
-
-          <article class="method-block">
-            <div class="method-block__heading"><span class="card-index">02</span><h3>Multi-Gaussian reparameterization</h3></div>
-            <p>Instead of predicting one deterministic endpoint, the network predicts mixture weights and component means for a Gaussian mixture with <strong>K = 8</strong> components in the main experiments. A shared isotropic covariance parameterization stabilizes optimization. The GMM negative log-likelihood learns the multimodal target distribution, while adaptive velocity matching improves robustness to noisy or outlier demonstrations. In the RoboMimic configuration, the two loss weights are λ<sub>1</sub> = 0.1 and λ<sub>2</sub> = 0.9.</p>
-            <div class="equation" role="math" aria-label="Gaussian mixture distribution">p<sub>θ</sub>(x<sub>1</sub> | c) = ∑<sub>k=1</sub><sup>K</sup> w<sub>k</sub> 𝒩(x<sub>1</sub>; μ<sub>k</sub>, σ<sup>2</sup>I)</div>
-            <div class="equation equation--small" role="math" aria-label="Combined training objective">ℒ<sub>total</sub> = λ<sub>1</sub>ℒ<sub>GMM</sub> + λ<sub>2</sub>ℒ<sub>vel</sub></div>
-          </article>
-
-          <article class="method-block">
-            <div class="method-block__heading"><span class="card-index">03</span><h3>Entropy-guided adaptive sampling</h3></div>
-            <p>At each inference step, Shannon entropy of the predicted mixture weights measures action-distribution ambiguity. Low entropy favors the expected mixture target for smooth execution. High entropy increases the contribution of the maximum-probability component, committing to one coherent action mode at a decision divergence.</p>
-            <div class="equation" role="math" aria-label="Mixture entropy">H(w) = −∑<sub>k=1</sub><sup>K</sup> w<sub>k</sub> log(w<sub>k</sub>)</div>
-            <div class="equation equation--small" role="math" aria-label="Adaptive target fusion">x̂<sub>1</sub> = (1 − α)x̂<sub>mean</sub> + αx̂<sub>mode</sub></div>
-            <p class="method-footnote">The default entropy threshold in the RoboMimic experiments is H<sub>th</sub> = 0.9. The adaptive sampling mechanism is training-free.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="video">
-      <div class="container prose">
-        <p class="section-kicker">04 · VIDEO PRESENTATION</p>
-        <h2>Video Demonstration</h2>
-        <p>A narrated presentation of MGMFlow, introducing the motivation, multi-Gaussian flow-matching framework, entropy-guided adaptive sampling, and experimental evaluation.</p>
-
-        <figure class="figure video-figure">
-          <video class="demo-video" controls preload="metadata" playsinline poster="assets/images/mgmflow-architecture.webp" aria-label="MGMFlow research presentation video">
-            <source src="assets/videos/AAAI-video.mp4" type="video/mp4">
-            Your browser does not support HTML5 video. Please use a modern browser to play this presentation.
-          </video>
-          <figcaption><strong>MGMFlow presentation.</strong> A single full-length video overview of the proposed method and its evaluation.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="experiments">
-      <div class="container prose">
-        <p class="section-kicker">05 · SIMULATION EVALUATION</p>
-        <h2>Simulation Experiments</h2>
-        <p>We evaluate MGMFlow on 12 manipulation tasks across two benchmarks: four tasks from RoboMimic and eight tasks from MimicGen. The benchmark suite covers pick-and-place, contact-rich assembly, and longer-horizon manipulation scenarios.</p>
-
-        <figure class="figure">
-          <img src="assets/images/simulation-benchmarks.webp" alt="Twelve simulated manipulation environments from MimicGen and RoboMimic, including stacking, assembly, mug cleanup, coffee preparation, lift, can, square, and transport tasks.">
-          <figcaption>Simulation environments used in the evaluation. The first four columns show eight MimicGen tasks; the last two columns show four RoboMimic tasks.</figcaption>
-        </figure>
-
-        <h3 class="subheading">RoboMimic: few-step performance</h3>
-        <p>MGMFlow maintains strong performance at very low inference budgets. At NFE = 1, it achieves 99.0% on Lift and 55.0% on the more challenging Transport task.</p>
-        <div class="table-wrap">
-          <table class="results-table">
-            <thead><tr><th>Task</th><th>NFE = 1</th><th>Average across NFE settings</th></tr></thead>
-            <tbody>
-              <tr><th>Lift</th><td>99.0%</td><td>98.1%</td></tr>
-              <tr><th>Can</th><td>79.0%</td><td>81.8%</td></tr>
-              <tr><th>Square</th><td>44.5%</td><td>42.5%</td></tr>
-              <tr><th>Transport</th><td>55.0%</td><td>45.6%</td></tr>
-            </tbody>
+    <section class="section" id="results">
+      <h2>Experimental Comparisons</h2>
+      <div class="table-block">
+        <h3>RoboMimic</h3>
+        <p class="table-description">Success rate (%) under different numbers of function evaluations (NFE). Each task uses 100 expert demonstrations.</p>
+        <div class="table-scroll" role="region" aria-label="RoboMimic comparison table" tabindex="0">
+          <table class="results-table robomimic-table">
+            <thead><tr><th>Task</th><th>Method</th><th>1</th><th>2</th><th>5</th><th>8</th><th>16</th><th>32</th><th>64</th><th>128</th><th>Avg</th></tr></thead>
+            <tbody><tr><th scope="row">Lift</th><td class="method-cell">RF</td><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC</td><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-L2</td><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td>95.5</td><td>91.3</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-Cos</td><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-H</td><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-Cov</td><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td>97.5</td><td>97.0</td><td>92.8</td></tr><tr><th scope="row">Lift</th><td class="method-cell">MF</td><td>96.5</td><td>98.5</td><td>98.5</td><td>95.5</td><td>98.5</td><td>97.0</td><td>97.0</td><td>93.5</td><td>96.9</td></tr><tr><th scope="row">Lift</th><td class="method-cell">DM1</td><td>98.5</td><td>98.5</td><td>98.5</td><td>96.5</td><td>97.0</td><td>99.0</td><td>97.5</td><td>95.0</td><td>97.6</td></tr><tr class="ours-row"><th scope="row">Lift</th><td class="method-cell">MGMFlow</td><td>99.0</td><td>98.0</td><td>97.5</td><td>97.5</td><td>99.5</td><td>99.5</td><td>97.0</td><td>97.0</td><td>98.1</td></tr><tr><th scope="row">Square</th><td class="method-cell">RF</td><td>23.5</td><td>0.0</td><td>1.0</td><td>22.0</td><td>28.0</td><td>37.5</td><td>37.5</td><td>30.5</td><td>22.5</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC</td><td>30.0</td><td>35.5</td><td>37.5</td><td>36.5</td><td>33.0</td><td>36.5</td><td>44.0</td><td>38.5</td><td>36.4</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-L2</td><td>13.0</td><td>19.5</td><td>23.0</td><td>27.5</td><td>28.0</td><td>30.0</td><td>37.5</td><td>35.0</td><td>26.7</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-Cos</td><td>22.5</td><td>33.0</td><td>38.5</td><td>37.0</td><td>33.0</td><td>37.0</td><td>34.5</td><td>35.5</td><td>33.9</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-H</td><td>14.0</td><td>17.5</td><td>31.0</td><td>28.0</td><td>26.5</td><td>29.5</td><td>33.0</td><td>33.5</td><td>26.6</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-Cov</td><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td>37.5</td><td>33.0</td><td>33.0</td><td>29.0</td></tr><tr><th scope="row">Square</th><td class="method-cell">MF</td><td>34.0</td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr><tr><th scope="row">Square</th><td class="method-cell">DM1</td><td>32.0</td><td>36.5</td><td>37.0</td><td>33.5</td><td>33.0</td><td>37.0</td><td>39.0</td><td>38.5</td><td>35.8</td></tr><tr class="ours-row"><th scope="row">Square</th><td class="method-cell">MGMFlow</td><td>44.5</td><td>42.5</td><td>38.5</td><td>44.5</td><td>47.0</td><td>45.0</td><td>39.0</td><td>39.0</td><td>42.5</td></tr><tr><th scope="row">Can</th><td class="method-cell">RF</td><td>55.0</td><td>0.0</td><td>1.5</td><td>26.5</td><td>53.0</td><td>74.5</td><td>66.5</td><td>73.0</td><td>43.8</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC</td><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-L2</td><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-Cos</td><td>52.5</td><td>65.0</td><td>77.5</td><td>65.0</td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-H</td><td>57.5</td><td>82.5</td><td>70.0</td><td>50.0</td><td>75.0</td><td>77.5</td><td>62.5</td><td>57.5</td><td>66.6</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-Cov</td><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">MF</td><td>80.0</td><td>82.5</td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td>72.5</td><td>62.5</td><td>70.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">DM1</td><td>70.0</td><td>80.0</td><td>82.5</td><td>65.0</td><td>80.0</td><td>75.0</td><td>67.5</td><td>60.0</td><td>72.5</td></tr><tr class="ours-row"><th scope="row">Can</th><td class="method-cell">MGMFlow</td><td>79.0</td><td>82.0</td><td>85.5</td><td>79.5</td><td>82.0</td><td>78.5</td><td>85.5</td><td>82.5</td><td>81.8</td></tr><tr><th scope="row">Transport</th><td class="method-cell">RF</td><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC</td><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-L2</td><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td>43.0</td><td>38.0</td><td>20.9</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-Cos</td><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-H</td><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-Cov</td><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr><tr><th scope="row">Transport</th><td class="method-cell">MF</td><td>35.0</td><td>32.0</td><td>39.0</td><td>43.0</td><td>48.0</td><td>36.0</td><td>39.0</td><td>36.0</td><td>38.5</td></tr><tr><th scope="row">Transport</th><td class="method-cell">DM1</td><td>31.0</td><td>46.0</td><td>34.0</td><td>38.0</td><td>46.0</td><td>45.0</td><td>33.0</td><td>41.0</td><td>39.3</td></tr><tr class="ours-row"><th scope="row">Transport</th><td class="method-cell">MGMFlow</td><td>55.0</td><td>46.0</td><td>50.0</td><td>46.0</td><td>46.0</td><td>41.0</td><td>38.0</td><td>43.0</td><td>45.6</td></tr></tbody>
           </table>
         </div>
-        <p class="table-note">Success rates are reported from the RoboMimic results table. The average column aggregates the eight evaluated NFE settings from 1 to 128.</p>
+      </div>
 
-        <h3 class="subheading">MimicGen: average success rate</h3>
-        <div class="table-wrap">
-          <table class="results-table">
-            <thead><tr><th>Method</th><th>NFE</th><th>Average success rate</th></tr></thead>
-            <tbody>
-              <tr><th>EquiDiff</th><td>100</td><td>53.8%</td></tr>
-              <tr><th>Eff.Flow</th><td>5</td><td>50.7%</td></tr>
-              <tr class="highlight-row"><th>MGMFlow</th><td>5</td><td>56.8%</td></tr>
-            </tbody>
+      <div class="table-block">
+        <h3>MimicGen</h3>
+        <p class="table-description">Success rate (%) across eight tasks with 100 expert demonstrations. NFE: EquiDiff 100, DP-C 100, DP-T 100, DP3 10, ACT 1, Eff.Flow 5, MGMFlow 5.</p>
+        <div class="table-scroll" role="region" aria-label="MimicGen comparison table" tabindex="0">
+          <table class="results-table mimicgen-table">
+            <thead><tr><th>Task</th><th>EquiDiff</th><th>DP-C</th><th>DP-T</th><th>DP3</th><th>ACT</th><th>Eff.Flow</th><th>MGMFlow</th></tr></thead>
+            <tbody><tr class="ours-row"><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td>94.0</td></tr><tr class="ours-row"><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td>30.0</td></tr><tr class="ours-row"><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td>56.0</td></tr><tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td>50.0</td><td>41.3</td></tr><tr class="ours-row"><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td>22.7</td></tr><tr><th scope="row">Nut Asmn. D0</th><td>74.0</td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr><tr class="ours-row"><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td>53.0</td></tr><tr class="ours-row"><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td>83.3</td></tr><tr class="ours-row average-row"><th scope="row">Average</th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td>56.8</td></tr></tbody>
           </table>
         </div>
-        <p class="table-note">Each MimicGen task uses 100 expert demonstrations. MGMFlow achieves the highest average score and the best result on six of the eight tasks.</p>
-
-        <figure class="figure figure--chart">
-          <img src="assets/images/inference-efficiency.webp" alt="Scatter plot comparing inference time and success rate for MGMFlow, Eff.Flow, EquiDiff, DP-C, DP-T, DP3, and ACT on MimicGen.">
-          <figcaption>Inference efficiency versus average success rate on MimicGen. MGMFlow uses five function evaluations and reaches a 56.8% average success rate with substantially lower latency than the 100-NFE EquiDiff baseline.</figcaption>
-        </figure>
-
-        <div class="metric-grid metric-grid--four">
-          <article class="metric-card"><strong>56.8%</strong><span>MimicGen average success</span></article>
-          <article class="metric-card"><strong>17.75 ms</strong><span>Mean inference latency</span></article>
-          <article class="metric-card"><strong>103M</strong><span>Trainable parameters</span></article>
-          <article class="metric-card"><strong>18.75</strong><span>Average epochs to reach 50% peak score</span></article>
-        </div>
-        <p class="table-note">Inference latency is measured on an NVIDIA GeForce RTX 4090 over 50 runs. At NFE = 5, MGMFlow is approximately 2.03× faster than Eff.Flow and 28.5× faster than EquiDiff in the reported setup. For the learning-efficiency criterion, MGMFlow reaches the target in 18.75 epochs on average, compared with 36.25 for Eff.Flow and 57.5 for EquiDiff.</p>
       </div>
     </section>
 
-    <section class="section" id="real-world">
-      <div class="container prose">
-        <p class="section-kicker">06 · PHYSICAL ROBOT EXPERIMENTS</p>
-        <h2>Real-World Manipulation</h2>
-        <p>We further evaluate MGMFlow on three physical manipulation tasks using a 6-DOF PIPER robotic arm, a two-finger gripper, a third-person RealSense D435 camera, and a wrist-mounted RealSense D435 camera.</p>
-
-        <figure class="figure">
-          <img src="assets/images/real-world-setup.webp" alt="Real-world experimental setup with a PIPER robotic arm, a tripod-mounted camera, and a tabletop workspace.">
-          <figcaption>Physical experimental platform: a 6-DOF PIPER arm with a third-person camera and a wrist-mounted camera.</figcaption>
-        </figure>
-
-        <figure class="figure">
-          <img src="assets/images/real-world-sequences.webp" alt="Real robot execution sequences for stacking cups, placing a block in a box, and covering a duck with a cup.">
-          <figcaption>Representative execution sequences for the three real-world tasks: Stack Cups, Place Block, and Cover Duck.</figcaption>
-        </figure>
-
-        <h3 class="subheading">Real-world task scores</h3>
-        <div class="table-wrap">
-          <table class="results-table">
-            <thead><tr><th>Method</th><th>Stack Cups</th><th>Place Block</th><th>Cover Duck</th><th>Average</th></tr></thead>
-            <tbody>
-              <tr><th>DP</th><td>30.0%</td><td>15.0%</td><td>20.0%</td><td>21.7%</td></tr>
-              <tr><th>Eff.Flow</th><td>60.0%</td><td>45.0%</td><td>27.5%</td><td>44.2%</td></tr>
-              <tr class="highlight-row"><th>MGMFlow</th><td>80.0%</td><td>60.0%</td><td>35.0%</td><td>58.3%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Each method is evaluated over 20 independent real-robot trials per task. The paper reports graded task scores as percentages.</p>
-        <div class="metric-grid metric-grid--three">
-          <article class="metric-card"><strong>58.3%</strong><span>MGMFlow average real-world score</span></article>
-          <article class="metric-card"><strong>+14.1</strong><span>Percentage-point gain over Eff.Flow</span></article>
-          <article class="metric-card"><strong>3 tasks</strong><span>Validated on physical robot hardware</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="ablation">
-      <div class="container prose">
-        <p class="section-kicker">07 · COMPONENT ANALYSIS</p>
-        <h2>Ablation Studies</h2>
-        <p>The ablation experiments examine the contribution of the multi-Gaussian representation, entropy-guided adaptive sampling, demonstration quantity, and the number of Gaussian components.</p>
-
-        <div class="ablation-callouts">
-          <article class="note-card">
-            <span class="card-index">MGR</span>
-            <h3>Multi-Gaussian representation matters</h3>
-            <p>Removing MGR reduces the average success rate on Square from 42.5% to 20.9%, and on Transport from 45.6% to 28.8%.</p>
-          </article>
-          <article class="note-card">
-            <span class="card-index">EGAS</span>
-            <h3>Adaptive sampling improves robustness</h3>
-            <p>Removing EGAS lowers the average success rate on Square from 42.5% to 36.9%, and on Transport from 45.6% to 43.5%.</p>
-          </article>
-        </div>
-
-        <figure class="figure">
-          <img src="assets/images/demonstration-efficiency.webp" alt="Learning curves for Square D2 and Stack Three D1 comparing methods as the number of demonstrations increases from 100 to 1000.">
-          <figcaption>Data-efficiency analysis on Square D2 and Stack Three D1. MGMFlow benefits from additional demonstrations and reaches 82% and 98%, respectively, with 1,000 demonstrations.</figcaption>
-        </figure>
-
-        <figure class="figure">
-          <img src="assets/images/gaussian-ablation.webp" alt="Average success rate across four RoboMimic tasks for Gaussian mixture component counts from one to sixteen and different NFE settings.">
-          <figcaption>Effect of the number of Gaussian components across NFE settings. K = 8 achieves the strongest average performance across the evaluated inference budgets.</figcaption>
-        </figure>
-
-        <figure class="figure">
-          <img src="assets/images/gmm-task-ablation.webp" alt="Task-wise average success rates and NFE five success rates for Gaussian mixture component counts from one to sixteen.">
-          <figcaption>Task-wise comparison of mixture component counts, averaged across inference budgets and at NFE = 5.</figcaption>
-        </figure>
-
-        <figure class="figure">
-          <img src="assets/images/entropy-ablation.webp" alt="Sensitivity of success rate on Can and Square tasks to entropy threshold values from 0.5 to 1.3 across NFE settings.">
-          <figcaption>Entropy-threshold sensitivity on Can and Square. The default threshold H<sub>th</sub> = 0.9 gives the highest overall average in the reported sweep.</figcaption>
-        </figure>
-
-        <div class="metric-grid metric-grid--three">
-          <article class="metric-card"><strong>K = 8</strong><span>Selected Gaussian mixture size</span></article>
-          <article class="metric-card"><strong>67.02%</strong><span>Average across eight NFE settings at K = 8</span></article>
-          <article class="metric-card"><strong>H<sub>th</sub> = 0.9</strong><span>Default entropy threshold</span></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="conclusion">
-      <div class="container prose">
-        <p class="section-kicker">08 · CONCLUSION</p>
-        <h2>Conclusion</h2>
-        <p>MGMFlow combines a dynamic Gaussian-mixture representation with entropy-guided adaptive sampling to address mode averaging in efficient flow-matching policies for robot manipulation. By retaining multiple action modes and selecting between mean-oriented and mode-oriented inference according to distributional uncertainty, MGMFlow supports coherent few-step action generation. Evaluations across 12 simulation tasks and three real-world manipulation tasks demonstrate a favorable balance among task performance, inference efficiency, and physical execution.</p>
+    <section class="section trajectory-section" id="trajectory">
+      <h2>3D Trajectory Visualization</h2>
+      <div class="trajectory-frame-wrap">
+        <iframe src="assets/trajectory/index.html" title="Interactive 3D trajectory visualization" loading="lazy" allow="fullscreen; autoplay"></iframe>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p>MGMFlow · Multi-Gaussian Mixture Flow Matching</p>
-      <p class="footer__credit">Academic project page · Nerfies-inspired layout</p>
-      <a class="back-to-top" href="#top">Back to top ↑</a>
-    </div>
-  </footer>
+  <footer class="footer"><div class="container">MGMFlow</div></footer>
 </body>
 </html>
