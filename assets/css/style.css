@@ -58,6 +58,8 @@ img, video { display: block; width: 100%; height: auto; }
 video { background: #111; aspect-ratio: 968 / 544; }
 .section { padding-top: 38px; }
 .section > p, #framework figcaption { text-align: justify; }
+#inference-time { margin-top: 24px; }
+#inference-time a { display: block; cursor: zoom-in; }
 figcaption { margin-top: 14px; }
 
 /* Figures and 3D controls */
@@ -156,26 +158,64 @@ select {
 }
 .scene.layouts.mug { background-position-y: 85.6%; }
 
-/* Benchmark tables */
-.table-block + .table-block { margin-top: 32px; }
-.table-description { margin: 8px 0 14px; }
-.table-scroll { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
+/* Paper tables. Shared horizontal rules join the four RoboMimic panels. */
+.benchmark {
+  color: #090909;
+  font: clamp(1rem, 1.9vw, 1.1875rem)/1.17 Calibri, "Segoe UI", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: .9rem;
-  border-block: 1.5px solid #818a93;
+  margin-top: 26px;
 }
-th, td { padding: 7px 10px; text-align: right; white-space: nowrap; }
-th { font-weight: 600; }
-th:first-child, .robomimic-table :nth-child(2) { text-align: left; }
-thead { border-bottom: 1px solid #a1aab4; }
-tbody tr { border-bottom: 1px solid #e9ecef; }
-tbody th { font-weight: 400; }
-.robomimic-table .ours-row, .average-row { border-block: 1px solid #b7c4ce; }
-.robomimic-table .ours-row, .mimicgen-table tbody td:last-child { background: var(--pale); }
-.ours-row td:last-child, .robomimic-table .ours-row td, .average-row > * { font-weight: 600; }
+.benchmark + .benchmark { margin-top: 44px; }
+.robomimic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 2px solid currentColor;
+}
+.robomimic-grid .table-scroll:nth-child(n+3) { border-top: 1px solid #333; }
+.table-scroll { overflow-x: auto; scrollbar-width: thin; }
+.benchmark table { border-spacing: 0; margin-inline: auto; }
+.robomimic-grid table { width: 100%; }
+.benchmark :is(th, td) {
+  padding: 0 .17em;
+  text-align: center;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.benchmark th[rowspan], .benchmark tr > th[scope="row"],
+#mimicgen thead th:first-child {
+  position: sticky;
+  left: 0;
+  text-align: left;
+  background: white;
+}
+.benchmark thead th { padding-block: .24em; border-bottom: 1px solid #333; }
+@media (width > 56rem) {
+  .robomimic-grid .table-scroll:nth-child(even) :is(th[rowspan], th[scope="row"]) { padding-left: .55em; }
+}
+.benchmark tbody tr:first-child > * { padding-top: .18em; }
+.benchmark tbody tr:last-child > * { padding-bottom: .22em; }
+.benchmark u { text-underline-offset: .14em; text-decoration-thickness: 1px; }
+#mimicgen table { border-block: 2px solid currentColor; }
+#mimicgen :is(th, td) { padding-inline: .34em; }
+#mimicgen th:first-child { min-width: 7.1em; }
+#mimicgen .settings tr:last-child > * { border-bottom: 1px solid #333; }
+.benchmark figcaption { margin-top: 10px; text-align: justify; }
+.benchmark figcaption strong { display: block; }
+@media (max-width: 56rem) {
+  .robomimic-grid { grid-template-columns: 100%; max-width: 34rem; margin-inline: auto; }
+  .robomimic-grid .table-scroll + .table-scroll { border-top: 1px solid #333; }
+  .benchmark { font-size: 1.125rem; }
+}
+@media (max-width: 38rem) {
+  .benchmark { font-size: 1rem; line-height: 1.4; }
+  .benchmark table { font-size: clamp(.875rem, 3.9vw, 1rem); }
+  .benchmark :is(th, td) { padding-inline: .13em; }
+  #mimicgen table { font-size: clamp(.875rem, 3.6vw, 1rem); }
+  #mimicgen :is(th, td) { padding-inline: .16em; }
+  #mimicgen th:first-child { min-width: 0; }
+  .benchmark + .benchmark { margin-top: 32px; }
+  .benchmark figcaption { text-align: left; }
+}
 @media (max-width: 800px) {
   .tasks, #task-name { display: none; }
   #task { display: block; }
@@ -191,7 +231,6 @@ tbody th { font-weight: 400; }
   .scene { flex: none; width: 114px; }
   .scene.layouts { width: 80px; }
   .hint { width: 100%; }
-  th, td { padding: 7px 8px; }
 }
 @media (max-width: 600px) {
   .masthead { margin: 16px 0 22px; padding: 32px 0; }
@@ -214,8 +253,6 @@ tbody th { font-weight: 400; }
   .context p { font-size: .94rem; }
   .viewer { margin-top: 16px; }
   .viewer figcaption { gap: 8px 14px; }
-  th:first-child { position: sticky; left: 0; background: white; }
-  .robomimic-table .ours-row th:first-child { background: var(--pale); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

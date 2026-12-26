@@ -39,6 +39,12 @@
     <section class="section" id="abstract">
       <h2>Abstract</h2>
       <p>Efficient and robust visuomotor control is crucial for robotic manipulation. Flow matching learns continuous velocity fields and admits few-step integration, which is attractive for real-time closed-loop control compared with iterative diffusion sampling. However, when demonstrations are complex, suboptimal, or multimodal, standard flow-matching policies often suffer from the mode-averaging problem, where the model interpolates among incompatible expert behaviors by a single conditional mean, and task performance degrades. To address this limitation, we propose MGMFlow, a novel multi-Gaussian mixture flow matching framework, that reparameterizes multimodal flow targets as a Gaussian mixture over expert actions. MGMFlow predicts dynamic Gaussian mixture parameters, including mixture weights, component means, and covariances, with the goal to keep multiple coherent modes explicit instead of collapsing them into one average along denoising trajectories. At inference, we further introduce an entropy-guided adaptive sampling mechanism. When the uncertainty of the action distribution is low, the policy follows the mixture mean to preserve smooth and consistent execution trajectories. Conversely, when uncertainty is high, reflecting multimodal decision divergence, it switches to an optimal mode and samples a single coherent path, thereby effectively mitigating execution failures caused by mode averaging. We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct 3 real-world experiments to validate its effectiveness in physical environments. Extensive simulation results demonstrate that MGMFlow not only effectively captures complex multimodal distributions but also achieves significant improvements in both action inference efficiency and the overall task success rate.</p>
+      <figure id="inference-time">
+        <a href="assets/images/success-rate-vs-inference-time.png" target="_blank" rel="noopener">
+          <img src="assets/images/success-rate-vs-inference-time.png" width="2334" height="1439" loading="lazy"
+               alt="Success rate versus inference time on MimicGen. MGMFlow reaches 56.8% success at five function evaluations, with faster inference than Eff.Flow and EquiDiff.">
+        </a>
+      </figure>
     </section>
 
     <section class="section" id="framework">
@@ -139,74 +145,127 @@
 
     <section class="section" id="results">
       <h2>Experiments</h2>
-      <div class="table-block">
-        <h3>RoboMimic</h3>
-        <p class="table-description">Success rate (%) under different numbers of function evaluations (NFE). Each task uses 100 expert demonstrations.</p>
-        <div class="table-scroll" role="region" aria-label="RoboMimic comparison table" tabindex="0">
-          <table class="results-table robomimic-table">
-            <thead><tr><th>Task</th><th>Method</th><th>1</th><th>2</th><th>5</th><th>8</th><th>16</th><th>32</th><th>64</th><th>128</th><th>Avg</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Lift</th><td class="method-cell">RF</td><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">SC</td><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">SC-L2</td><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td>95.5</td><td>91.3</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">SC-Cos</td><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">SC-H</td><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">SC-Cov</td><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td>97.5</td><td>97.0</td><td>92.8</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">MF</td><td>96.5</td><td>98.5</td><td>98.5</td><td>95.5</td><td>98.5</td><td>97.0</td><td>97.0</td><td>93.5</td><td>96.9</td></tr>
-              <tr><th scope="row">Lift</th><td class="method-cell">DM1</td><td>98.5</td><td>98.5</td><td>98.5</td><td>96.5</td><td>97.0</td><td>99.0</td><td>97.5</td><td>95.0</td><td>97.6</td></tr>
-              <tr class="ours-row"><th scope="row">Lift</th><td class="method-cell">MGMFlow</td><td>99.0</td><td>98.0</td><td>97.5</td><td>97.5</td><td>99.5</td><td>99.5</td><td>97.0</td><td>97.0</td><td>98.1</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">RF</td><td>23.5</td><td>0.0</td><td>1.0</td><td>22.0</td><td>28.0</td><td>37.5</td><td>37.5</td><td>30.5</td><td>22.5</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">SC</td><td>30.0</td><td>35.5</td><td>37.5</td><td>36.5</td><td>33.0</td><td>36.5</td><td>44.0</td><td>38.5</td><td>36.4</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">SC-L2</td><td>13.0</td><td>19.5</td><td>23.0</td><td>27.5</td><td>28.0</td><td>30.0</td><td>37.5</td><td>35.0</td><td>26.7</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">SC-Cos</td><td>22.5</td><td>33.0</td><td>38.5</td><td>37.0</td><td>33.0</td><td>37.0</td><td>34.5</td><td>35.5</td><td>33.9</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">SC-H</td><td>14.0</td><td>17.5</td><td>31.0</td><td>28.0</td><td>26.5</td><td>29.5</td><td>33.0</td><td>33.5</td><td>26.6</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">SC-Cov</td><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td>37.5</td><td>33.0</td><td>33.0</td><td>29.0</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">MF</td><td>34.0</td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr>
-              <tr><th scope="row">Square</th><td class="method-cell">DM1</td><td>32.0</td><td>36.5</td><td>37.0</td><td>33.5</td><td>33.0</td><td>37.0</td><td>39.0</td><td>38.5</td><td>35.8</td></tr>
-              <tr class="ours-row"><th scope="row">Square</th><td class="method-cell">MGMFlow</td><td>44.5</td><td>42.5</td><td>38.5</td><td>44.5</td><td>47.0</td><td>45.0</td><td>39.0</td><td>39.0</td><td>42.5</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">RF</td><td>55.0</td><td>0.0</td><td>1.5</td><td>26.5</td><td>53.0</td><td>74.5</td><td>66.5</td><td>73.0</td><td>43.8</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">SC</td><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">SC-L2</td><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">SC-Cos</td><td>52.5</td><td>65.0</td><td>77.5</td><td>65.0</td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">SC-H</td><td>57.5</td><td>82.5</td><td>70.0</td><td>50.0</td><td>75.0</td><td>77.5</td><td>62.5</td><td>57.5</td><td>66.6</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">SC-Cov</td><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">MF</td><td>80.0</td><td>82.5</td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td>72.5</td><td>62.5</td><td>70.9</td></tr>
-              <tr><th scope="row">Can</th><td class="method-cell">DM1</td><td>70.0</td><td>80.0</td><td>82.5</td><td>65.0</td><td>80.0</td><td>75.0</td><td>67.5</td><td>60.0</td><td>72.5</td></tr>
-              <tr class="ours-row"><th scope="row">Can</th><td class="method-cell">MGMFlow</td><td>79.0</td><td>82.0</td><td>85.5</td><td>79.5</td><td>82.0</td><td>78.5</td><td>85.5</td><td>82.5</td><td>81.8</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">RF</td><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">SC</td><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">SC-L2</td><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td>43.0</td><td>38.0</td><td>20.9</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">SC-Cos</td><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">SC-H</td><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">SC-Cov</td><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">MF</td><td>35.0</td><td>32.0</td><td>39.0</td><td>43.0</td><td>48.0</td><td>36.0</td><td>39.0</td><td>36.0</td><td>38.5</td></tr>
-              <tr><th scope="row">Transport</th><td class="method-cell">DM1</td><td>31.0</td><td>46.0</td><td>34.0</td><td>38.0</td><td>46.0</td><td>45.0</td><td>33.0</td><td>41.0</td><td>39.3</td></tr>
-              <tr class="ours-row"><th scope="row">Transport</th><td class="method-cell">MGMFlow</td><td>55.0</td><td>46.0</td><td>50.0</td><td>46.0</td><td>46.0</td><td>41.0</td><td>38.0</td><td>43.0</td><td>45.6</td></tr>
-            </tbody>
-          </table>
+      <figure class="benchmark" id="robomimic">
+        <div class="robomimic-grid">
+          <div class="table-scroll" role="region" aria-label="RoboMimic Lift" tabindex="0">
+            <table aria-label="Lift success rates (%) by number of function evaluations">
+              <colgroup span="1"></colgroup>
+              <colgroup span="9"></colgroup>
+              <thead>
+                <tr><th scope="col" rowspan="2"><strong>Method</strong></th><th scope="colgroup" colspan="9"><strong>Lift</strong></th></tr>
+                <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">16</th><th scope="col">32</th><th scope="col">64</th><th scope="col">128</th><th scope="col"><strong>Avg</strong></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RF</th><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr>
+                <tr><th scope="row">SC</th><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr>
+                <tr><th scope="row">SC-L2</th><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td><u>95.5</u></td><td>91.3</td></tr>
+                <tr><th scope="row">SC-Cos</th><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr>
+                <tr><th scope="row">SC-H</th><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr>
+                <tr><th scope="row">SC-Cov</th><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td><strong>97.5</strong></td><td><strong>97.0</strong></td><td>92.8</td></tr>
+                <tr><th scope="row">MF</th><td>96.5</td><td><strong>98.5</strong></td><td><strong>98.5</strong></td><td>95.5</td><td><u>98.5</u></td><td>97.0</td><td><u>97.0</u></td><td>93.5</td><td>96.9</td></tr>
+                <tr><th scope="row">DM1</th><td><u>98.5</u></td><td><strong>98.5</strong></td><td><strong>98.5</strong></td><td><u>96.5</u></td><td>97.0</td><td><u>99.0</u></td><td><strong>97.5</strong></td><td>95.0</td><td><u>97.6</u></td></tr>
+                <tr><th scope="row"><strong>Ours</strong></th><td><strong>99.0</strong></td><td><u>98.0</u></td><td><u>97.5</u></td><td><strong>97.5</strong></td><td><strong>99.5</strong></td><td><strong>99.5</strong></td><td><u>97.0</u></td><td><strong>97.0</strong></td><td><strong>98.1</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" aria-label="RoboMimic Square" tabindex="0">
+            <table aria-label="Square success rates (%) by number of function evaluations">
+              <colgroup span="1"></colgroup>
+              <colgroup span="9"></colgroup>
+              <thead>
+                <tr><th scope="col" rowspan="2"><strong>Method</strong></th><th scope="colgroup" colspan="9"><strong>Square</strong></th></tr>
+                <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">16</th><th scope="col">32</th><th scope="col">64</th><th scope="col">128</th><th scope="col"><strong>Avg</strong></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RF</th><td>23.5</td><td>0.0</td><td>1.0</td><td>22.0</td><td>28.0</td><td><u>37.5</u></td><td>37.5</td><td>30.5</td><td>22.5</td></tr>
+                <tr><th scope="row">SC</th><td>30.0</td><td>35.5</td><td><u>37.5</u></td><td>36.5</td><td><u>33.0</u></td><td>36.5</td><td><strong>44.0</strong></td><td><u>38.5</u></td><td><u>36.4</u></td></tr>
+                <tr><th scope="row">SC-L2</th><td>13.0</td><td>19.5</td><td>23.0</td><td>27.5</td><td>28.0</td><td>30.0</td><td>37.5</td><td>35.0</td><td>26.7</td></tr>
+                <tr><th scope="row">SC-Cos</th><td>22.5</td><td>33.0</td><td><strong>38.5</strong></td><td><u>37.0</u></td><td><u>33.0</u></td><td>37.0</td><td>34.5</td><td>35.5</td><td>33.9</td></tr>
+                <tr><th scope="row">SC-H</th><td>14.0</td><td>17.5</td><td>31.0</td><td>28.0</td><td>26.5</td><td>29.5</td><td>33.0</td><td>33.5</td><td>26.6</td></tr>
+                <tr><th scope="row">SC-Cov</th><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td><u>37.5</u></td><td>33.0</td><td>33.0</td><td>29.0</td></tr>
+                <tr><th scope="row">MF</th><td><u>34.0</u></td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr>
+                <tr><th scope="row">DM1</th><td>32.0</td><td><u>36.5</u></td><td>37.0</td><td>33.5</td><td><u>33.0</u></td><td>37.0</td><td><u>39.0</u></td><td><u>38.5</u></td><td>35.8</td></tr>
+                <tr><th scope="row"><strong>Ours</strong></th><td><strong>44.5</strong></td><td><strong>42.5</strong></td><td><strong>38.5</strong></td><td><strong>44.5</strong></td><td><strong>47.0</strong></td><td><strong>45.0</strong></td><td><u>39.0</u></td><td><strong>39.0</strong></td><td><strong>42.5</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" aria-label="RoboMimic Can" tabindex="0">
+            <table aria-label="Can success rates (%) by number of function evaluations">
+              <colgroup span="1"></colgroup>
+              <colgroup span="9"></colgroup>
+              <thead>
+                <tr><th scope="col" rowspan="2"><strong>Method</strong></th><th scope="colgroup" colspan="9"><strong>Can</strong></th></tr>
+                <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">16</th><th scope="col">32</th><th scope="col">64</th><th scope="col">128</th><th scope="col"><strong>Avg</strong></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RF</th><td>55.0</td><td>0.0</td><td>1.5</td><td>26.5</td><td>53.0</td><td>74.5</td><td>66.5</td><td><u>73.0</u></td><td>43.8</td></tr>
+                <tr><th scope="row">SC</th><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr>
+                <tr><th scope="row">SC-L2</th><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr>
+                <tr><th scope="row">SC-Cos</th><td>52.5</td><td>65.0</td><td>77.5</td><td><u>65.0</u></td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr>
+                <tr><th scope="row">SC-H</th><td>57.5</td><td><strong>82.5</strong></td><td>70.0</td><td>50.0</td><td>75.0</td><td><u>77.5</u></td><td>62.5</td><td>57.5</td><td>66.6</td></tr>
+                <tr><th scope="row">SC-Cov</th><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr>
+                <tr><th scope="row">MF</th><td><strong>80.0</strong></td><td><strong>82.5</strong></td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td><u>72.5</u></td><td>62.5</td><td>70.9</td></tr>
+                <tr><th scope="row">DM1</th><td>70.0</td><td>80.0</td><td><u>82.5</u></td><td><u>65.0</u></td><td><u>80.0</u></td><td>75.0</td><td>67.5</td><td>60.0</td><td><u>72.5</u></td></tr>
+                <tr><th scope="row"><strong>Ours</strong></th><td><u>79.0</u></td><td><u>82.0</u></td><td><strong>85.5</strong></td><td><strong>79.5</strong></td><td><strong>82.0</strong></td><td><strong>78.5</strong></td><td><strong>85.5</strong></td><td><strong>82.5</strong></td><td><strong>81.8</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" aria-label="RoboMimic Transport" tabindex="0">
+            <table aria-label="Transport success rates (%) by number of function evaluations">
+              <colgroup span="1"></colgroup>
+              <colgroup span="9"></colgroup>
+              <thead>
+                <tr><th scope="col" rowspan="2"><strong>Method</strong></th><th scope="colgroup" colspan="9"><strong>Transport</strong></th></tr>
+                <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">16</th><th scope="col">32</th><th scope="col">64</th><th scope="col">128</th><th scope="col"><strong>Avg</strong></th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">RF</th><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr>
+                <tr><th scope="row">SC</th><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr>
+                <tr><th scope="row">SC-L2</th><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td><strong>43.0</strong></td><td>38.0</td><td>20.9</td></tr>
+                <tr><th scope="row">SC-Cos</th><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr>
+                <tr><th scope="row">SC-H</th><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr>
+                <tr><th scope="row">SC-Cov</th><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr>
+                <tr><th scope="row">MF</th><td><u>35.0</u></td><td><u>32.0</u></td><td><u>39.0</u></td><td><u>43.0</u></td><td><strong>48.0</strong></td><td>36.0</td><td><u>39.0</u></td><td>36.0</td><td>38.5</td></tr>
+                <tr><th scope="row">DM1</th><td>31.0</td><td><strong>46.0</strong></td><td>34.0</td><td>38.0</td><td><u>46.0</u></td><td><strong>45.0</strong></td><td>33.0</td><td><u>41.0</u></td><td><u>39.3</u></td></tr>
+                <tr><th scope="row"><strong>Ours</strong></th><td><strong>55.0</strong></td><td><strong>46.0</strong></td><td><strong>50.0</strong></td><td><strong>46.0</strong></td><td><u>46.0</u></td><td><u>41.0</u></td><td>38.0</td><td><strong>43.0</strong></td><td><strong>45.6</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+        <figcaption>
+          <strong>Table 1</strong>
+          Comparison against state-of-the-art methods at different NFE settings on RoboMimic. We report success rates (%) for four tasks with 100 expert demonstrations per task. Baseline results are from&nbsp;<a href="https://arxiv.org/abs/2510.07865" aria-label="Reference 16, DM1 by Zou et al.">[16]</a>.
+        </figcaption>
+      </figure>
 
-      <div class="table-block">
-        <h3>MimicGen</h3>
-        <p class="table-description">Success rate (%) across eight tasks with 100 expert demonstrations. NFE: EquiDiff 100, DP-C 100, DP-T 100, DP3 10, ACT 1, Eff.Flow 5, MGMFlow 5.</p>
-        <div class="table-scroll" role="region" aria-label="MimicGen comparison table" tabindex="0">
-          <table class="results-table mimicgen-table">
-            <thead><tr><th>Task</th><th>EquiDiff</th><th>DP-C</th><th>DP-T</th><th>DP3</th><th>ACT</th><th>Eff.Flow</th><th>MGMFlow</th></tr></thead>
+      <figure class="benchmark" id="mimicgen">
+        <div class="table-scroll" role="region" aria-label="MimicGen" tabindex="0">
+          <table aria-label="MimicGen success rates (%) by method">
+            <thead>
+              <tr><th scope="col"><strong>Method</strong></th><th scope="col">EquiDiff</th><th scope="col">DP-C</th><th scope="col">DP-T</th><th scope="col">DP3</th><th scope="col">ACT</th><th scope="col">Eff.Flow</th><th scope="col"><strong>Ours</strong></th></tr>
+            </thead>
+            <tbody class="settings">
+              <tr><th scope="row">Obs</th><td>RGB</td><td>RGB</td><td>RGB</td><td>PCD</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+              <tr><th scope="row">NFE</th><td>100</td><td>100</td><td>100</td><td>10</td><td>1</td><td>5</td><td>5</td></tr>
+            </tbody>
             <tbody>
-              <tr class="ours-row"><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td>94.0</td></tr>
-              <tr class="ours-row"><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td>30.0</td></tr>
-              <tr class="ours-row"><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td>56.0</td></tr>
-              <tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td>50.0</td><td>41.3</td></tr>
-              <tr class="ours-row"><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td>22.7</td></tr>
-              <tr><th scope="row">Nut Asmn. D0</th><td>74.0</td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr>
-              <tr class="ours-row"><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td>53.0</td></tr>
-              <tr class="ours-row"><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td>83.3</td></tr>
-              <tr class="ours-row average-row"><th scope="row">Average</th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td>56.8</td></tr>
+              <tr><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td><strong>94.0</strong></td></tr>
+              <tr><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td><strong>30.0</strong></td></tr>
+              <tr><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td><strong>56.0</strong></td></tr>
+              <tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td><strong>50.0</strong></td><td>41.3</td></tr>
+              <tr><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td><strong>22.7</strong></td></tr>
+              <tr><th scope="row">Nut Asmn. D0</th><td><strong>74.0</strong></td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr>
+              <tr><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td><strong>53.0</strong></td></tr>
+              <tr><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td><strong>83.3</strong></td></tr>
+              <tr><th scope="row"><strong>Avg</strong></th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td><strong>56.8</strong></td></tr>
             </tbody>
           </table>
         </div>
-      </div>
+        <figcaption>
+          <strong>Table 2</strong>
+          Comparison against state-of-the-art methods on MimicGen. We report success rates (%) for eight tasks with 100 expert demonstrations per task. Baseline results are from&nbsp;<a href="https://arxiv.org/abs/2512.02020" aria-label="Reference 39, EfficientFlow by Chang et al.">[39]</a>.
+        </figcaption>
+      </figure>
     </section>
   </main>
 </body>
