@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10' fill='%23eef6fd' stroke='%231559af' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/trajectory/viewers.js" defer></script>
+  <script src="assets/videos/simulations.js" defer></script>
 </head>
 <body>
   <header class="masthead" id="top">
@@ -145,6 +146,93 @@
 
     <section class="section" id="results">
       <h2>Experiments</h2>
+
+      <section class="simulations" id="robomimic-videos" aria-labelledby="robomimic-title">
+        <div class="simulation-heading">
+          <h3 id="robomimic-title">RoboMimic</h3>
+          <button type="button" class="playback" aria-describedby="robomimic-title" hidden>Play all</button>
+        </div>
+        <div class="simulation-grid">
+          <a class="demo" href="assets/videos/robomimic/lift.mp4">
+            <video width="1280" height="720" muted loop playsinline preload="none"
+                   poster="assets/videos/robomimic/lift.webp" src="assets/videos/robomimic/lift.mp4" aria-hidden="true"></video>
+            <span>Lift</span>
+          </a>
+          <a class="demo" href="assets/videos/robomimic/square.mp4">
+            <video width="1280" height="720" muted loop playsinline preload="none"
+                   poster="assets/videos/robomimic/square.webp" src="assets/videos/robomimic/square.mp4" aria-hidden="true"></video>
+            <span>Square</span>
+          </a>
+          <a class="demo" href="assets/videos/robomimic/can.mp4">
+            <video width="1280" height="720" muted loop playsinline preload="none"
+                   poster="assets/videos/robomimic/can.webp" src="assets/videos/robomimic/can.mp4" aria-hidden="true"></video>
+            <span>Can</span>
+          </a>
+          <a class="demo" href="assets/videos/robomimic/transport.mp4">
+            <video width="1280" height="720" muted loop playsinline preload="none"
+                   poster="assets/videos/robomimic/transport.webp" src="assets/videos/robomimic/transport.mp4" aria-hidden="true"></video>
+            <span>Transport</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="simulations" id="mimicgen-videos" aria-labelledby="mimicgen-title">
+        <div class="simulation-heading">
+          <h3 id="mimicgen-title">MimicGen</h3>
+          <button type="button" class="playback" aria-describedby="mimicgen-title" hidden>Play all</button>
+        </div>
+        <div class="simulation-grid">
+          <a class="demo" href="assets/videos/mimicgen/stack_d1.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/stack_d1.webp" src="assets/videos/mimicgen/stack_d1.mp4" aria-hidden="true"></video>
+            <span>Stack D1</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/square_d2.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/square_d2.webp" src="assets/videos/mimicgen/square_d2.mp4" aria-hidden="true"></video>
+            <span>Square D2</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/stack_three_d1.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/stack_three_d1.webp" src="assets/videos/mimicgen/stack_three_d1.mp4" aria-hidden="true"></video>
+            <span>Stack Three D1</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/mug_cleanup_d1.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/mug_cleanup_d1.webp" src="assets/videos/mimicgen/mug_cleanup_d1.mp4" aria-hidden="true"></video>
+            <span>Mug Cleanup D1</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/three_piece_assembly_d2.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/three_piece_assembly_d2.webp" src="assets/videos/mimicgen/three_piece_assembly_d2.mp4" aria-hidden="true"></video>
+            <span>Three-Piece Assembly D2</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/nut_assembly_d0.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/nut_assembly_d0.webp" src="assets/videos/mimicgen/nut_assembly_d0.mp4" aria-hidden="true"></video>
+            <span>Nut Assembly D0</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/pick_place_d0.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/pick_place_d0.webp" src="assets/videos/mimicgen/pick_place_d0.mp4" aria-hidden="true"></video>
+            <span>Pick Place D0</span>
+          </a>
+          <a class="demo" href="assets/videos/mimicgen/coffee_preparation_d1.mp4">
+            <video width="1024" height="1024" muted loop playsinline preload="none"
+                   poster="assets/videos/mimicgen/coffee_preparation_d1.webp" src="assets/videos/mimicgen/coffee_preparation_d1.mp4" aria-hidden="true"></video>
+            <span>Coffee Preparation D1</span>
+          </a>
+        </div>
+      </section>
+
+      <dialog class="demo-player" aria-labelledby="demo-title">
+        <div class="simulation-heading">
+          <h3 id="demo-title"></h3>
+          <form method="dialog"><button type="submit" autofocus>Close</button></form>
+        </div>
+        <video controls playsinline loop preload="none" aria-labelledby="demo-title"></video>
+      </dialog>
+
       <figure class="benchmark" id="robomimic">
         <div class="robomimic-grid">
           <div class="table-scroll" role="region" aria-label="RoboMimic Lift" tabindex="0">
