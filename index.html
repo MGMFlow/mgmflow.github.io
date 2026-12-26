@@ -3,28 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling.">
-  <title>MGMFlow — Multi-Gaussian Mixture Flow Matching</title>
+  <title>MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10' fill='%23eef6fd' stroke='%231559af' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/trajectory/viewers.js" defer></script>
 </head>
 <body>
-  <header class="hero" id="top">
-    <div class="container">
-      <p class="eyebrow">ROBOT MANIPULATION · FLOW MATCHING</p>
-      <h1>MGMFlow</h1>
-      <p class="hero-subtitle">Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</p>
-    </div>
+  <header class="masthead" id="top">
+    <h1>MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</h1>
+    <p>Anonymous Authors</p>
+    <nav aria-label="Project sections">
+      <a href="#trajectory">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
+        3D Trajectories
+      </a>
+      <a href="#timing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5"/><path d="M9 2h6m-3 0v3m0 4v5l3 1.5M18 7l2-2"/></svg>
+        Gripper Timing
+      </a>
+      <a href="#results">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17v-6m5 6V5m5 12V8"/></svg>
+        Experiments
+      </a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="section video-section" id="video">
-      <h2>Video Presentation</h2>
-      <video class="presentation-video" controls preload="metadata" playsinline poster="assets/images/mgmflow-architecture.webp">
-        <source src="assets/videos/presentation.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
-      </video>
-    </section>
+  <main>
+    <video id="video" aria-label="MGMFlow video presentation" controls playsinline preload="metadata"
+           width="968" height="544" poster="assets/images/presentation.webp">
+      <source src="assets/videos/presentation.mp4" type="video/mp4">
+      <a href="assets/videos/presentation.mp4">Download the MGMFlow presentation</a>
+    </video>
 
     <section class="section" id="abstract">
       <h2>Abstract</h2>
@@ -32,22 +42,147 @@
     </section>
 
     <section class="section" id="framework">
-      <h2>MGMFlow Framework</h2>
-      <figure class="framework-figure">
-        <img src="assets/images/mgmflow-architecture.webp" alt="MGMFlow framework: multimodal feature extraction, multi-Gaussian reparameterization, training objectives, and entropy-guided adaptive sampling.">
-        <figcaption>Overview of the MGMFlow architecture.</figcaption>
+      <h2>Approach</h2>
+      <figure>
+        <a href="assets/images/mgmflow-architecture.webp" target="_blank" rel="noopener">
+          <img src="assets/images/mgmflow-architecture.webp" width="1230" height="515" loading="lazy"
+               alt="MGMFlow architecture, from multimodal feature extraction to Gaussian mixture prediction and entropy-guided adaptive sampling.">
+        </a>
+        <figcaption>MGMFlow models several possible actions with a Gaussian mixture. At inference, the policy follows the mixture mean when uncertainty is low and samples a single mode when uncertainty is high.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="trajectory">
+      <h2>3D Trajectories</h2>
+      <p>Each MimicGen task pairs one expert demonstration with one MGMFlow rollout from the same simulator state. The expert path includes intermediate positions from MuJoCo replay. The axes show displacement from the shared starting point in centimeters.</p>
+      <figure class="viewer" data-source="tasks">
+        <div class="interactive" hidden>
+          <div class="plot-column">
+            <div class="toolbar">
+              <h3 id="task-name" aria-live="polite"></h3>
+              <select id="task" aria-label="MimicGen task"></select>
+              <div class="actions">
+                <button type="button" data-reset>Reset view</button>
+                <button type="button" data-save>Save PNG</button>
+              </div>
+            </div>
+            <div class="plot" id="expert-plot" role="group" aria-label="Expert and MGMFlow end-effector paths"></div>
+          </div>
+          <div class="tasks" role="group" aria-label="Choose a MimicGen task"></div>
+        </div>
+        <a class="fallback" href="assets/trajectory/all-tasks.webp" target="_blank" rel="noopener">
+          <img src="assets/trajectory/all-tasks.webp" width="2240" height="1292" loading="lazy"
+               alt="Expert paths in orange and MGMFlow paths in blue for all eight MimicGen tasks.">
+        </a>
+        <figcaption>
+          <span class="hint" hidden>Drag to rotate, scroll to zoom, or select a legend entry to hide a path.</span>
+          <a href="assets/trajectory/all-tasks.webp" target="_blank" rel="noopener">View all eight tasks</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="timing">
+      <h2>Gripper Timing and Scene Layouts</h2>
+      <p>When should the gripper close around a box or release a mug? For each task, we sampled four pairs of runs from the same observation. The gripper commands differed in timing, and both runs in every pair completed the task. Select <em>Different layouts</em> to see how the paths change when objects start in different positions.</p>
+      <figure class="viewer" data-source="sets">
+        <div class="interactive" hidden>
+          <div class="plot-column">
+            <div class="toolbar">
+              <select id="study-task" aria-label="Gripper task">
+                <option>Pick Place D0</option>
+                <option>Coffee Preparation D1</option>
+              </select>
+              <div class="actions">
+                <button type="button" data-reset>Reset view</button>
+                <button type="button" data-save>Save PNG</button>
+              </div>
+            </div>
+            <div class="plot" id="study-plot" role="group" aria-label="End-effector paths for two closed-loop runs"></div>
+          </div>
+          <div class="study">
+            <div class="choices">
+              <label>Comparison
+                <select id="comparison">
+                  <option>Same scene · Pair A</option>
+                  <option>Same scene · Pair B</option>
+                  <option>Same scene · Pair C</option>
+                  <option>Same scene · Pair D</option>
+                  <option>Different layouts</option>
+                </select>
+              </label>
+              <label>Phase
+                <select id="phase">
+                  <option value="local">After the decision</option>
+                  <option value="full">Full execution</option>
+                  <option value="transfer">Object transfer</option>
+                  <option value="aligned">Aligned transfer</option>
+                </select>
+              </label>
+            </div>
+            <div class="context">
+              <div class="scene" role="img"></div>
+              <p id="reading" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <a class="fallback" href="assets/trajectory/gripper-timing.webp" target="_blank" rel="noopener">
+          <img src="assets/trajectory/gripper-timing.webp" width="2240" height="1458" loading="lazy"
+               alt="Earlier and later gripper commands and the corresponding motion during the first 0.80 seconds.">
+        </a>
+        <figcaption>
+          <span class="hint" hidden>Circles mark starts, squares mark ends and a diamond marks the shared decision.</span>
+          <a href="assets/trajectory/gripper-timing.webp" target="_blank" rel="noopener">Gripper commands</a>
+          <a href="assets/trajectory/scene-layouts.webp" target="_blank" rel="noopener">Full paths and layouts</a>
+        </figcaption>
       </figure>
     </section>
 
     <section class="section" id="results">
-      <h2>Experimental Comparisons</h2>
+      <h2>Experiments</h2>
       <div class="table-block">
         <h3>RoboMimic</h3>
         <p class="table-description">Success rate (%) under different numbers of function evaluations (NFE). Each task uses 100 expert demonstrations.</p>
         <div class="table-scroll" role="region" aria-label="RoboMimic comparison table" tabindex="0">
           <table class="results-table robomimic-table">
             <thead><tr><th>Task</th><th>Method</th><th>1</th><th>2</th><th>5</th><th>8</th><th>16</th><th>32</th><th>64</th><th>128</th><th>Avg</th></tr></thead>
-            <tbody><tr><th scope="row">Lift</th><td class="method-cell">RF</td><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC</td><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-L2</td><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td>95.5</td><td>91.3</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-Cos</td><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-H</td><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr><tr><th scope="row">Lift</th><td class="method-cell">SC-Cov</td><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td>97.5</td><td>97.0</td><td>92.8</td></tr><tr><th scope="row">Lift</th><td class="method-cell">MF</td><td>96.5</td><td>98.5</td><td>98.5</td><td>95.5</td><td>98.5</td><td>97.0</td><td>97.0</td><td>93.5</td><td>96.9</td></tr><tr><th scope="row">Lift</th><td class="method-cell">DM1</td><td>98.5</td><td>98.5</td><td>98.5</td><td>96.5</td><td>97.0</td><td>99.0</td><td>97.5</td><td>95.0</td><td>97.6</td></tr><tr class="ours-row"><th scope="row">Lift</th><td class="method-cell">MGMFlow</td><td>99.0</td><td>98.0</td><td>97.5</td><td>97.5</td><td>99.5</td><td>99.5</td><td>97.0</td><td>97.0</td><td>98.1</td></tr><tr><th scope="row">Square</th><td class="method-cell">RF</td><td>23.5</td><td>0.0</td><td>1.0</td><td>22.0</td><td>28.0</td><td>37.5</td><td>37.5</td><td>30.5</td><td>22.5</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC</td><td>30.0</td><td>35.5</td><td>37.5</td><td>36.5</td><td>33.0</td><td>36.5</td><td>44.0</td><td>38.5</td><td>36.4</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-L2</td><td>13.0</td><td>19.5</td><td>23.0</td><td>27.5</td><td>28.0</td><td>30.0</td><td>37.5</td><td>35.0</td><td>26.7</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-Cos</td><td>22.5</td><td>33.0</td><td>38.5</td><td>37.0</td><td>33.0</td><td>37.0</td><td>34.5</td><td>35.5</td><td>33.9</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-H</td><td>14.0</td><td>17.5</td><td>31.0</td><td>28.0</td><td>26.5</td><td>29.5</td><td>33.0</td><td>33.5</td><td>26.6</td></tr><tr><th scope="row">Square</th><td class="method-cell">SC-Cov</td><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td>37.5</td><td>33.0</td><td>33.0</td><td>29.0</td></tr><tr><th scope="row">Square</th><td class="method-cell">MF</td><td>34.0</td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr><tr><th scope="row">Square</th><td class="method-cell">DM1</td><td>32.0</td><td>36.5</td><td>37.0</td><td>33.5</td><td>33.0</td><td>37.0</td><td>39.0</td><td>38.5</td><td>35.8</td></tr><tr class="ours-row"><th scope="row">Square</th><td class="method-cell">MGMFlow</td><td>44.5</td><td>42.5</td><td>38.5</td><td>44.5</td><td>47.0</td><td>45.0</td><td>39.0</td><td>39.0</td><td>42.5</td></tr><tr><th scope="row">Can</th><td class="method-cell">RF</td><td>55.0</td><td>0.0</td><td>1.5</td><td>26.5</td><td>53.0</td><td>74.5</td><td>66.5</td><td>73.0</td><td>43.8</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC</td><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-L2</td><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-Cos</td><td>52.5</td><td>65.0</td><td>77.5</td><td>65.0</td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-H</td><td>57.5</td><td>82.5</td><td>70.0</td><td>50.0</td><td>75.0</td><td>77.5</td><td>62.5</td><td>57.5</td><td>66.6</td></tr><tr><th scope="row">Can</th><td class="method-cell">SC-Cov</td><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">MF</td><td>80.0</td><td>82.5</td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td>72.5</td><td>62.5</td><td>70.9</td></tr><tr><th scope="row">Can</th><td class="method-cell">DM1</td><td>70.0</td><td>80.0</td><td>82.5</td><td>65.0</td><td>80.0</td><td>75.0</td><td>67.5</td><td>60.0</td><td>72.5</td></tr><tr class="ours-row"><th scope="row">Can</th><td class="method-cell">MGMFlow</td><td>79.0</td><td>82.0</td><td>85.5</td><td>79.5</td><td>82.0</td><td>78.5</td><td>85.5</td><td>82.5</td><td>81.8</td></tr><tr><th scope="row">Transport</th><td class="method-cell">RF</td><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC</td><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-L2</td><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td>43.0</td><td>38.0</td><td>20.9</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-Cos</td><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-H</td><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr><tr><th scope="row">Transport</th><td class="method-cell">SC-Cov</td><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr><tr><th scope="row">Transport</th><td class="method-cell">MF</td><td>35.0</td><td>32.0</td><td>39.0</td><td>43.0</td><td>48.0</td><td>36.0</td><td>39.0</td><td>36.0</td><td>38.5</td></tr><tr><th scope="row">Transport</th><td class="method-cell">DM1</td><td>31.0</td><td>46.0</td><td>34.0</td><td>38.0</td><td>46.0</td><td>45.0</td><td>33.0</td><td>41.0</td><td>39.3</td></tr><tr class="ours-row"><th scope="row">Transport</th><td class="method-cell">MGMFlow</td><td>55.0</td><td>46.0</td><td>50.0</td><td>46.0</td><td>46.0</td><td>41.0</td><td>38.0</td><td>43.0</td><td>45.6</td></tr></tbody>
+            <tbody>
+              <tr><th scope="row">Lift</th><td class="method-cell">RF</td><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">SC</td><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">SC-L2</td><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td>95.5</td><td>91.3</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">SC-Cos</td><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">SC-H</td><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">SC-Cov</td><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td>97.5</td><td>97.0</td><td>92.8</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">MF</td><td>96.5</td><td>98.5</td><td>98.5</td><td>95.5</td><td>98.5</td><td>97.0</td><td>97.0</td><td>93.5</td><td>96.9</td></tr>
+              <tr><th scope="row">Lift</th><td class="method-cell">DM1</td><td>98.5</td><td>98.5</td><td>98.5</td><td>96.5</td><td>97.0</td><td>99.0</td><td>97.5</td><td>95.0</td><td>97.6</td></tr>
+              <tr class="ours-row"><th scope="row">Lift</th><td class="method-cell">MGMFlow</td><td>99.0</td><td>98.0</td><td>97.5</td><td>97.5</td><td>99.5</td><td>99.5</td><td>97.0</td><td>97.0</td><td>98.1</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">RF</td><td>23.5</td><td>0.0</td><td>1.0</td><td>22.0</td><td>28.0</td><td>37.5</td><td>37.5</td><td>30.5</td><td>22.5</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">SC</td><td>30.0</td><td>35.5</td><td>37.5</td><td>36.5</td><td>33.0</td><td>36.5</td><td>44.0</td><td>38.5</td><td>36.4</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">SC-L2</td><td>13.0</td><td>19.5</td><td>23.0</td><td>27.5</td><td>28.0</td><td>30.0</td><td>37.5</td><td>35.0</td><td>26.7</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">SC-Cos</td><td>22.5</td><td>33.0</td><td>38.5</td><td>37.0</td><td>33.0</td><td>37.0</td><td>34.5</td><td>35.5</td><td>33.9</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">SC-H</td><td>14.0</td><td>17.5</td><td>31.0</td><td>28.0</td><td>26.5</td><td>29.5</td><td>33.0</td><td>33.5</td><td>26.6</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">SC-Cov</td><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td>37.5</td><td>33.0</td><td>33.0</td><td>29.0</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">MF</td><td>34.0</td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr>
+              <tr><th scope="row">Square</th><td class="method-cell">DM1</td><td>32.0</td><td>36.5</td><td>37.0</td><td>33.5</td><td>33.0</td><td>37.0</td><td>39.0</td><td>38.5</td><td>35.8</td></tr>
+              <tr class="ours-row"><th scope="row">Square</th><td class="method-cell">MGMFlow</td><td>44.5</td><td>42.5</td><td>38.5</td><td>44.5</td><td>47.0</td><td>45.0</td><td>39.0</td><td>39.0</td><td>42.5</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">RF</td><td>55.0</td><td>0.0</td><td>1.5</td><td>26.5</td><td>53.0</td><td>74.5</td><td>66.5</td><td>73.0</td><td>43.8</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">SC</td><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">SC-L2</td><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">SC-Cos</td><td>52.5</td><td>65.0</td><td>77.5</td><td>65.0</td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">SC-H</td><td>57.5</td><td>82.5</td><td>70.0</td><td>50.0</td><td>75.0</td><td>77.5</td><td>62.5</td><td>57.5</td><td>66.6</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">SC-Cov</td><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">MF</td><td>80.0</td><td>82.5</td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td>72.5</td><td>62.5</td><td>70.9</td></tr>
+              <tr><th scope="row">Can</th><td class="method-cell">DM1</td><td>70.0</td><td>80.0</td><td>82.5</td><td>65.0</td><td>80.0</td><td>75.0</td><td>67.5</td><td>60.0</td><td>72.5</td></tr>
+              <tr class="ours-row"><th scope="row">Can</th><td class="method-cell">MGMFlow</td><td>79.0</td><td>82.0</td><td>85.5</td><td>79.5</td><td>82.0</td><td>78.5</td><td>85.5</td><td>82.5</td><td>81.8</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">RF</td><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">SC</td><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">SC-L2</td><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td>43.0</td><td>38.0</td><td>20.9</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">SC-Cos</td><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">SC-H</td><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">SC-Cov</td><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">MF</td><td>35.0</td><td>32.0</td><td>39.0</td><td>43.0</td><td>48.0</td><td>36.0</td><td>39.0</td><td>36.0</td><td>38.5</td></tr>
+              <tr><th scope="row">Transport</th><td class="method-cell">DM1</td><td>31.0</td><td>46.0</td><td>34.0</td><td>38.0</td><td>46.0</td><td>45.0</td><td>33.0</td><td>41.0</td><td>39.3</td></tr>
+              <tr class="ours-row"><th scope="row">Transport</th><td class="method-cell">MGMFlow</td><td>55.0</td><td>46.0</td><td>50.0</td><td>46.0</td><td>46.0</td><td>41.0</td><td>38.0</td><td>43.0</td><td>45.6</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -58,20 +193,21 @@
         <div class="table-scroll" role="region" aria-label="MimicGen comparison table" tabindex="0">
           <table class="results-table mimicgen-table">
             <thead><tr><th>Task</th><th>EquiDiff</th><th>DP-C</th><th>DP-T</th><th>DP3</th><th>ACT</th><th>Eff.Flow</th><th>MGMFlow</th></tr></thead>
-            <tbody><tr class="ours-row"><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td>94.0</td></tr><tr class="ours-row"><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td>30.0</td></tr><tr class="ours-row"><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td>56.0</td></tr><tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td>50.0</td><td>41.3</td></tr><tr class="ours-row"><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td>22.7</td></tr><tr><th scope="row">Nut Asmn. D0</th><td>74.0</td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr><tr class="ours-row"><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td>53.0</td></tr><tr class="ours-row"><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td>83.3</td></tr><tr class="ours-row average-row"><th scope="row">Average</th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td>56.8</td></tr></tbody>
+            <tbody>
+              <tr class="ours-row"><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td>94.0</td></tr>
+              <tr class="ours-row"><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td>30.0</td></tr>
+              <tr class="ours-row"><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td>56.0</td></tr>
+              <tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td>50.0</td><td>41.3</td></tr>
+              <tr class="ours-row"><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td>22.7</td></tr>
+              <tr><th scope="row">Nut Asmn. D0</th><td>74.0</td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr>
+              <tr class="ours-row"><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td>53.0</td></tr>
+              <tr class="ours-row"><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td>83.3</td></tr>
+              <tr class="ours-row average-row"><th scope="row">Average</th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td>56.8</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
     </section>
-
-    <section class="section trajectory-section" id="trajectory">
-      <h2>3D Trajectory Visualization</h2>
-      <div class="trajectory-frame-wrap">
-        <iframe src="assets/trajectory/index.html" title="Interactive 3D trajectory visualization" loading="lazy" allow="fullscreen; autoplay"></iframe>
-      </div>
-    </section>
   </main>
-
-  <footer class="footer"><div class="container">MGMFlow</div></footer>
 </body>
 </html>

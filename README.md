@@ -1,30 +1,18 @@
-# MGMFlow Minimal Project Page
+# MGMFlow project page
 
-This package contains a compact, anonymous project page in the requested order:
+This static site serves [the MGMFlow project](https://mgmflow.github.io/) from the root of the `main` branch. It includes a video presentation, the abstract, the model architecture, two interactive trajectory figures and the RoboMimic and MimicGen results.
 
-1. Presentation video
-2. Abstract
-3. MGMFlow framework figure
-4. RoboMimic comparison table
-5. MimicGen comparison table
-6. Embedded 3D trajectory viewer
+## Preview
 
-## Local preview
+Run `python -m http.server 8000` in the repository root and open [the local page](http://localhost:8000/). No build or package installation is required.
 
-From this folder run:
+## Interactive figures
 
-```bash
-python -m http.server 8000
-```
+- [3D trajectories](https://mgmflow.github.io/#trajectory) compares an expert demonstration and one MGMFlow rollout per MimicGen task. The coordinates are relative to their common starting position in centimeters. The expert path includes MuJoCo replay samples between recorded observations.
+- [Gripper timing and scene layouts](https://mgmflow.github.io/#timing) compares four matched pairs for each of two selected decision points. A separate option compares different starting layouts. The local view shows positions and elapsed time relative to the decision. The full view starts at reset. The transfer views isolate the carrying motion, with optional alignment.
 
-Then open http://localhost:8000/.
+These are individual examples. The tables in [Experiments](https://mgmflow.github.io/#results) report the benchmark results.
 
-## Add the 3D trajectory visualization
+The source arrays in `assets/trajectory/tasks.js` and `assets/trajectory/sets.js` come from the supplied offline trajectory visualizations. The viewer loads these arrays and the local [Plotly.js GL3D 3.6.0 bundle](assets/trajectory/vendor/plotly-LICENSE.txt) as the figures approach the viewport. Static paper figures remain available when JavaScript or WebGL is unavailable.
 
-The 3D viewer is embedded from `assets/trajectory/index.html`. Replace that placeholder file with your standalone visualization HTML. If it uses supporting JavaScript, CSS, JSON, textures, or other files, keep their relative folder structure under `assets/trajectory/` so its paths continue to work.
-
-## GitHub Pages update
-
-Upload the contents of this folder to the root of the existing `MGMFlow/mgmflow.github.io` repository and commit the changes. Do not delete or recreate the repository, and do not upload the outer `mgmflow-minimal` folder itself.
-
-The paper framework image was extracted from the supplied manuscript PDF and converted to WebP for the website. The presentation video is the supplied `AAAI-video.mp4`.
+Before publishing updates, check video playback, task and phase selection, camera reset, PNG export and the static figures on a narrow screen.
