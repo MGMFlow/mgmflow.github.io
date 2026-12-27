@@ -39,7 +39,19 @@
 
     <section class="section" id="abstract">
       <h2>Abstract</h2>
-      <p>Efficient and robust visuomotor control is crucial for robotic manipulation. Flow matching learns continuous velocity fields and admits few-step integration, which is attractive for real-time closed-loop control compared with iterative diffusion sampling. However, when demonstrations are complex, suboptimal, or multimodal, standard flow-matching policies often suffer from the mode-averaging problem, where the model interpolates among incompatible expert behaviors by a single conditional mean, and task performance degrades. To address this limitation, we propose MGMFlow, a novel multi-Gaussian mixture flow matching framework, that reparameterizes multimodal flow targets as a Gaussian mixture over expert actions. MGMFlow predicts dynamic Gaussian mixture parameters, including mixture weights, component means, and covariances, with the goal to keep multiple coherent modes explicit instead of collapsing them into one average along denoising trajectories. At inference, we further introduce an entropy-guided adaptive sampling mechanism. When the uncertainty of the action distribution is low, the policy follows the mixture mean to preserve smooth and consistent execution trajectories. Conversely, when uncertainty is high, reflecting multimodal decision divergence, it switches to an optimal mode and samples a single coherent path, thereby effectively mitigating execution failures caused by mode averaging. We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct 3 real-world experiments to validate its effectiveness in physical environments. Extensive simulation results demonstrate that MGMFlow not only effectively captures complex multimodal distributions but also achieves significant improvements in both action inference efficiency and the overall task success rate.</p>
+      <p>
+        Efficient and robust visuomotor control is crucial for robotic manipulation.
+        Flow matching learns continuous velocity fields and admits few-step integration, which is attractive for real-time closed-loop control compared with iterative diffusion sampling.
+        When demonstrations contain distinct strategies for the same observation, however, a large update along the conditional mean velocity can average incompatible motions and lead to task failure.
+        To address this problem, we propose MGMFlow, a multi-Gaussian mixture flow matching framework for robotic manipulation.
+        At each flow step, MGMFlow predicts a Gaussian mixture over complete action sequences.
+        We train the policy to maximize the likelihood of expert sequences and directly supervise the mixture mean with an auxiliary loss that downweights large prediction errors.
+        At inference, we introduce entropy-guided adaptive sampling, or EGAS.
+        When one component dominates, EGAS favors the mixture mean to promote smooth execution.
+        As the weights become more evenly distributed, EGAS shifts the update toward the mean of the highest-weight component.
+        We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct experiments on three real-world tasks to validate its effectiveness in physical environments.
+        On MimicGen, MGMFlow achieves the highest average success rate and a 28.5× inference speedup over the previous state-of-the-art model EquiDiff.
+      </p>
       <figure id="inference-time">
         <a href="assets/images/success-rate-vs-inference-time.png" target="_blank" rel="noopener">
           <img src="assets/images/success-rate-vs-inference-time.png" width="2334" height="1439" loading="lazy"
@@ -55,7 +67,10 @@
           <img src="assets/images/mgmflow-architecture.webp" width="1230" height="515" loading="lazy"
                alt="MGMFlow architecture, from multimodal feature extraction to Gaussian mixture prediction and entropy-guided adaptive sampling.">
         </a>
-        <figcaption>MGMFlow models several possible actions with a Gaussian mixture. At inference, the policy follows the mixture mean when uncertainty is low and samples a single mode when uncertainty is high.</figcaption>
+        <figcaption>
+          At each flow step, MGR predicts a Gaussian mixture conditioned on the current trajectory, observation history, and flow time.
+          EGAS combines the mixture mean and the highest-weight component mean to update the trajectory.
+        </figcaption>
       </figure>
     </section>
 
