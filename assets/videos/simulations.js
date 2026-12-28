@@ -1,4 +1,22 @@
 (() => {
+  // Keep the native control bar off the first slide until playback begins.
+  const presentation = document.querySelector('#video');
+  const play = document.querySelector('.play-presentation');
+  if (presentation && play && presentation.paused) {
+    const showControls = () => {
+      presentation.controls = true;
+      play.hidden = true;
+    };
+    presentation.addEventListener('play', showControls, { once: true });
+    play.addEventListener('click', () => {
+      showControls();
+      presentation.focus({ preventScroll: true });
+      presentation.play().catch(() => { /* Native controls allow a retry. */ });
+    });
+    presentation.controls = false;
+    play.hidden = false;
+  }
+
   const dialog = document.querySelector('.demo-player');
   const player = dialog.querySelector('video');
   const title = dialog.querySelector('h3');

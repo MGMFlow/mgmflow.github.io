@@ -6,9 +6,9 @@
   <meta name="description" content="MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling.">
   <title>MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10' fill='%23eef6fd' stroke='%231559af' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=first-slide">
   <script src="assets/trajectory/viewers.js" defer></script>
-  <script src="assets/videos/simulations.js" defer></script>
+  <script src="assets/videos/simulations.js?v=first-slide" defer></script>
 </head>
 <body>
   <header class="masthead" id="top">
@@ -31,11 +31,19 @@
   </header>
 
   <main>
-    <video id="video" aria-label="MGMFlow video presentation" controls playsinline preload="metadata"
-           width="968" height="544" poster="assets/images/presentation.webp">
-      <source src="assets/videos/presentation.mp4" type="video/mp4">
-      <a href="assets/videos/presentation.mp4">Download the MGMFlow presentation</a>
-    </video>
+    <div class="presentation">
+      <video id="video" aria-label="MGMFlow video presentation" controls playsinline preload="none"
+             width="1920" height="1080" poster="assets/images/presentation.webp?v=first-slide">
+        <source src="assets/videos/presentation.mp4" type="video/mp4">
+        <a href="assets/videos/presentation.mp4">Download the MGMFlow presentation</a>
+      </video>
+      <button class="play-presentation" type="button" aria-label="Play MGMFlow presentation" aria-controls="video" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="currentColor"/>
+          <path d="M19 14 35 24 19 34Z" fill="white"/>
+        </svg>
+      </button>
+    </div>
 
     <section class="section" id="abstract">
       <h2>Abstract</h2>
