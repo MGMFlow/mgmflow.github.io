@@ -6,8 +6,8 @@
   <meta name="description" content="MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling.">
   <title>MGMFlow: Multi-Gaussian Mixture Flow Matching Policy for Robot Manipulation with Entropy-Guided Adaptive Sampling</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10' fill='%23eef6fd' stroke='%231559af' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=first-slide">
-  <script src="assets/trajectory/viewers.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=case-study-2">
+  <script src="assets/trajectory/viewers.js?v=fig4-2" defer></script>
   <script src="assets/videos/simulations.js?v=first-slide" defer></script>
 </head>
 <body>
@@ -19,9 +19,9 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>
         3D Trajectories
       </a>
-      <a href="#timing">
+      <a href="#case-study">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8.5"/><path d="M9 2h6m-3 0v3m0 4v5l3 1.5M18 7l2-2"/></svg>
-        Gripper Timing
+        Case Study
       </a>
       <a href="#results">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17v-6m5 6V5m5 12V8"/></svg>
@@ -33,9 +33,9 @@
   <main>
     <div class="presentation">
       <video id="video" aria-label="MGMFlow video presentation" controls playsinline preload="none"
-             width="1920" height="1080" poster="assets/images/presentation.webp?v=first-slide">
-        <source src="assets/videos/presentation.mp4" type="video/mp4">
-        <a href="assets/videos/presentation.mp4">Download the MGMFlow presentation</a>
+             width="1920" height="1080" poster="assets/images/presentation.webp?v=c0d901f0">
+        <source src="assets/videos/presentation.mp4?v=c2af7fb053" type="video/mp4">
+        <a href="assets/videos/presentation.mp4?v=c2af7fb053">Download the MGMFlow presentation</a>
       </video>
       <button class="play-presentation" type="button" aria-label="Play MGMFlow presentation" aria-controls="video" hidden>
         <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -57,34 +57,40 @@
         At inference, we introduce entropy-guided adaptive sampling, or EGAS.
         When one component dominates, EGAS favors the mixture mean to promote smooth execution.
         As the weights become more evenly distributed, EGAS shifts the update toward the mean of the highest-weight component.
-        We evaluate MGMFlow on 12 manipulation tasks across two simulation benchmarks and further conduct experiments on three real-world tasks to validate its effectiveness in physical environments.
-        On MimicGen, MGMFlow achieves the highest average success rate and a 28.5× inference speedup over the previous state-of-the-art model EquiDiff.
+        We evaluate MGMFlow on twelve manipulation tasks across two simulation benchmarks and further conduct experiments on three real-world tasks to validate its effectiveness in physical environments.
+        On eight MimicGen tasks, MGMFlow achieves the highest average success rate and a 28.5× inference speedup over the previous state-of-the-art model EquiDiff.
       </p>
       <figure id="inference-time">
         <a href="assets/images/success-rate-vs-inference-time.png" target="_blank" rel="noopener">
           <img src="assets/images/success-rate-vs-inference-time.png" width="2334" height="1439" loading="lazy"
                alt="Success rate versus inference time on MimicGen. MGMFlow reaches 56.8% success at five function evaluations, with faster inference than Eff.Flow and EquiDiff.">
         </a>
+        <figcaption>
+          On MimicGen, MGMFlow achieves 56.8% at 17.75&nbsp;ms per prediction, compared with 53.8% at 506.13&nbsp;ms for EquiDiff and 50.7% at 36.02&nbsp;ms for Eff.Flow.
+          The vertical arrows show absolute differences in the reported scores.
+        </figcaption>
       </figure>
     </section>
 
     <section class="section" id="framework">
       <h2>Approach</h2>
       <figure>
-        <a href="assets/images/mgmflow-architecture.webp" target="_blank" rel="noopener">
-          <img src="assets/images/mgmflow-architecture.webp" width="1230" height="515" loading="lazy"
-               alt="MGMFlow architecture, from multimodal feature extraction to Gaussian mixture prediction and entropy-guided adaptive sampling.">
+        <a href="assets/images/mgmflow-architecture.webp?v=f789123e" target="_blank" rel="noopener">
+          <img src="assets/images/mgmflow-architecture.webp?v=f789123e" width="1917" height="706" loading="lazy"
+               alt="MGMFlow on RoboMimic. Visual and proprioceptive features condition a Gaussian mixture over action sequences. The right panels show training and inference.">
         </a>
         <figcaption>
-          At each flow step, MGR predicts a Gaussian mixture conditioned on the current trajectory, observation history, and flow time.
-          EGAS combines the mixture mean and the highest-weight component mean to update the trajectory.
+          The diagram shows the RoboMimic architecture. A vision transformer encodes the camera images, and the robot state guides the selection of visual features.
+          Given the visual features, the current trajectory and the flow time, the multi-Gaussian reparameterization (MGR) module predicts a Gaussian mixture over complete action sequences.
+          Training combines the negative log-likelihood of the expert sequence with an adaptive loss on the mixture mean.
+          At inference, entropy-guided adaptive sampling (EGAS) blends the mixture mean with the mean of the highest-weight component to guide the Euler update without an extra network evaluation.
         </figcaption>
       </figure>
     </section>
 
     <section class="section" id="trajectory">
       <h2>3D Trajectories</h2>
-      <p>Each MimicGen task pairs one expert demonstration with one MGMFlow rollout from the same simulator state. The expert path includes intermediate positions from MuJoCo replay. The axes show displacement from the shared starting point in centimeters.</p>
+      <p>For each MimicGen task, the expert and MGMFlow start from the same simulator state. The axes show displacement from the shared start in centimeters. The expert path includes intermediate positions from MuJoCo replay. MGMFlow completes four of the illustrated trials (Stack, Pick Place, Coffee Preparation and Mug Cleanup) and reaches the time limit in the remaining four.</p>
       <figure class="viewer" data-source="tasks">
         <div class="interactive" hidden>
           <div class="plot-column">
@@ -100,20 +106,22 @@
           </div>
           <div class="tasks" role="group" aria-label="Choose a MimicGen task"></div>
         </div>
-        <a class="fallback" href="assets/trajectory/all-tasks.webp" target="_blank" rel="noopener">
-          <img src="assets/trajectory/all-tasks.webp" width="2240" height="1292" loading="lazy"
-               alt="Expert paths in orange and MGMFlow paths in blue for all eight MimicGen tasks.">
+        <a class="fallback" href="assets/trajectory/all-tasks.webp?v=eda8fb9e" target="_blank" rel="noopener">
+          <img src="assets/trajectory/all-tasks.webp?v=eda8fb9e" width="2048" height="1158" loading="lazy"
+               alt="Expert paths in purple and MGMFlow paths in teal for all eight MimicGen tasks.">
         </a>
         <figcaption>
           <span class="hint" hidden>Drag to rotate, scroll to zoom, or select a legend entry to hide a path.</span>
-          <a href="assets/trajectory/all-tasks.webp" target="_blank" rel="noopener">View all eight tasks</a>
+          <a href="assets/trajectory/all-tasks.webp?v=eda8fb9e" target="_blank" rel="noopener">View all eight tasks</a>
+          <a href="assets/data/mgmflow-xyz-20hz.csv" download>3D coordinates in meters at 20 Hz (CSV)</a>
         </figcaption>
       </figure>
     </section>
 
     <section class="section" id="timing">
-      <h2>Gripper Timing and Scene Layouts</h2>
-      <p>When should the gripper close around a box or release a mug? For each task, we sampled four pairs of runs from the same observation. The gripper commands differed in timing, and both runs in every pair completed the task. Select <em>Different layouts</em> to see how the paths change when objects start in different positions.</p>
+      <h2 id="case-study">Case Study</h2>
+      <p>Can MGMFlow complete the same task with different grasp or release timings? We studied the grasp of a cereal box in Pick Place D0 and the release of a mug in Coffee Preparation D1. Each comparison starts from a fixed observation history taken from a successful rollout. In all eight pairs, both the earlier and the later command led to successful execution. The median root mean square distance between paired paths was below 2&nbsp;cm for each task.</p>
+      <p class="study-guide">Select a pair to compare the motion after the decision, or choose <em>Different layouts</em> to compare two successful trials with different initial object positions.</p>
       <figure class="viewer" data-source="sets">
         <div class="interactive" hidden>
           <div class="plot-column">
@@ -155,16 +163,47 @@
             </div>
           </div>
         </div>
-        <a class="fallback" href="assets/trajectory/gripper-timing.webp" target="_blank" rel="noopener">
-          <img src="assets/trajectory/gripper-timing.webp" width="2240" height="1458" loading="lazy"
+        <a class="fallback" href="assets/trajectory/gripper-timing.webp?v=405fd2aa" target="_blank" rel="noopener">
+          <img src="assets/trajectory/gripper-timing.webp?v=405fd2aa" width="2048" height="1334" loading="lazy"
                alt="Earlier and later gripper commands and the corresponding motion during the first 0.80 seconds.">
         </a>
         <figcaption>
           <span class="hint" hidden>Circles mark starts, squares mark ends and a diamond marks the shared decision.</span>
-          <a href="assets/trajectory/gripper-timing.webp" target="_blank" rel="noopener">Gripper commands</a>
-          <a href="assets/trajectory/scene-layouts.webp" target="_blank" rel="noopener">Full paths and layouts</a>
+          <a href="assets/trajectory/gripper-timing.webp?v=405fd2aa" target="_blank" rel="noopener">Gripper timing and target height</a>
+          <a href="assets/trajectory/scene-layouts.webp?v=029c21a8" target="_blank" rel="noopener">Full paths and layouts</a>
         </figcaption>
       </figure>
+
+      <div class="study-data">
+        <div class="section-line">
+          <h3>Command timing and task completion</h3>
+          <a class="download" href="assets/data/mgmflow-case-study.zip" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            Supplementary material (ZIP, 6 MB)
+          </a>
+        </div>
+        <table aria-label="Command timing and task completion on MimicGen">
+          <thead>
+            <tr><th scope="col">Measure</th><th scope="col">Pick Place D0</th><th scope="col">Coffee Preparation D1</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Early commands</th><td>90</td><td>215</td></tr>
+            <tr><th scope="row">Late commands</th><td>165</td><td>41</td></tr>
+            <tr><th scope="row">No switch within eight steps</th><td>1</td><td>0</td></tr>
+            <tr><th scope="row">Successful pairs</th><td>4/4</td><td>4/4</td></tr>
+            <tr><th scope="row">Median RMS path distance</th><td>1.71&nbsp;cm</td><td>0.74&nbsp;cm</td></tr>
+            <tr><th scope="row">Completed trials across layouts</th><td>5/20</td><td>18/20</td></tr>
+          </tbody>
+        </table>
+        <p>The layout test used ten object layouts and two seeds per layout. Pick Place accounted for 15 of the 17 incomplete trials, even though both tasks succeeded in every matched pair.</p>
+        <details>
+          <summary>How the predictions and trials were selected</summary>
+          <p><strong>Offline predictions.</strong> At each decision point, MGMFlow generated 256 sequences at NFE&nbsp;=&nbsp;5 from the same observation history. Only the initial Gaussian noise varied. A closing command by step four counted as an early grasp. An opening command at step one counted as an early release. One box sequence contained no closing command within eight steps.</p>
+          <p><strong>Paired trials.</strong> A separate sample was drawn for execution. Eligible sequences issued the required command within eight steps without reversing it. The first four eligible sequences in each group were paired in sampling order before either outcome in the pair was known. The two runs shared the starting state and observation history but used different initial noise. Subsequent replanning used matched noise draws and each run’s own observations.</p>
+          <p><strong>Path distance.</strong> For each pair, the root mean square (RMS) distance compares end-effector positions at equal fractions of the path after the decision. The table gives the median across the four pairs per task.</p>
+          <p><a href="assets/data/table-10.csv" download>Download the summary from Table 10 (CSV)</a></p>
+        </details>
+      </div>
     </section>
 
     <section class="section" id="results">
@@ -270,12 +309,12 @@
                 <tr><th scope="row">RF</th><td>62.0</td><td>0.0</td><td>12.5</td><td>70.0</td><td>75.5</td><td>76.5</td><td>74.5</td><td>76.0</td><td>55.9</td></tr>
                 <tr><th scope="row">SC</th><td>90.0</td><td>87.0</td><td>90.5</td><td>86.5</td><td>94.5</td><td>86.5</td><td>91.5</td><td>91.0</td><td>89.7</td></tr>
                 <tr><th scope="row">SC-L2</th><td>75.0</td><td>90.0</td><td>93.0</td><td>94.0</td><td>92.0</td><td>95.5</td><td>95.5</td><td><u>95.5</u></td><td>91.3</td></tr>
-                <tr><th scope="row">SC-Cos</th><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.2</td></tr>
+                <tr><th scope="row">SC-Cos</th><td>88.0</td><td>96.5</td><td>91.5</td><td>92.0</td><td>95.0</td><td>90.0</td><td>92.0</td><td>93.0</td><td>92.3</td></tr>
                 <tr><th scope="row">SC-H</th><td>81.0</td><td>81.0</td><td>82.0</td><td>79.5</td><td>89.5</td><td>86.0</td><td>90.5</td><td>86.5</td><td>84.5</td></tr>
                 <tr><th scope="row">SC-Cov</th><td>88.0</td><td>85.5</td><td>89.0</td><td>92.5</td><td>96.5</td><td>96.5</td><td><strong>97.5</strong></td><td><strong>97.0</strong></td><td>92.8</td></tr>
                 <tr><th scope="row">MF</th><td>96.5</td><td><strong>98.5</strong></td><td><strong>98.5</strong></td><td>95.5</td><td><u>98.5</u></td><td>97.0</td><td><u>97.0</u></td><td>93.5</td><td>96.9</td></tr>
                 <tr><th scope="row">DM1</th><td><u>98.5</u></td><td><strong>98.5</strong></td><td><strong>98.5</strong></td><td><u>96.5</u></td><td>97.0</td><td><u>99.0</u></td><td><strong>97.5</strong></td><td>95.0</td><td><u>97.6</u></td></tr>
-                <tr><th scope="row"><strong>Ours</strong></th><td><strong>99.0</strong></td><td><u>98.0</u></td><td><u>97.5</u></td><td><strong>97.5</strong></td><td><strong>99.5</strong></td><td><strong>99.5</strong></td><td><u>97.0</u></td><td><strong>97.0</strong></td><td><strong>98.1</strong></td></tr>
+                <tr><th scope="row"><strong>MGMFlow</strong><span class="ours"> (ours)</span></th><td><strong>99.0</strong></td><td><u>98.0</u></td><td><u>97.5</u></td><td><strong>97.5</strong></td><td><strong>99.5</strong></td><td><strong>99.5</strong></td><td><u>97.0</u></td><td><strong>97.0</strong></td><td><strong>98.1</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -296,7 +335,7 @@
                 <tr><th scope="row">SC-Cov</th><td>16.5</td><td>20.5</td><td>30.5</td><td>30.5</td><td>30.5</td><td><u>37.5</u></td><td>33.0</td><td>33.0</td><td>29.0</td></tr>
                 <tr><th scope="row">MF</th><td><u>34.0</u></td><td>32.0</td><td>35.5</td><td>32.5</td><td>32.0</td><td>31.0</td><td>30.0</td><td>32.0</td><td>32.4</td></tr>
                 <tr><th scope="row">DM1</th><td>32.0</td><td><u>36.5</u></td><td>37.0</td><td>33.5</td><td><u>33.0</u></td><td>37.0</td><td><u>39.0</u></td><td><u>38.5</u></td><td>35.8</td></tr>
-                <tr><th scope="row"><strong>Ours</strong></th><td><strong>44.5</strong></td><td><strong>42.5</strong></td><td><strong>38.5</strong></td><td><strong>44.5</strong></td><td><strong>47.0</strong></td><td><strong>45.0</strong></td><td><u>39.0</u></td><td><strong>39.0</strong></td><td><strong>42.5</strong></td></tr>
+                <tr><th scope="row"><strong>MGMFlow</strong><span class="ours"> (ours)</span></th><td><strong>44.5</strong></td><td><strong>42.5</strong></td><td><strong>38.5</strong></td><td><strong>44.5</strong></td><td><strong>47.0</strong></td><td><strong>45.0</strong></td><td><u>39.0</u></td><td><strong>39.0</strong></td><td><strong>42.5</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -313,11 +352,11 @@
                 <tr><th scope="row">SC</th><td>62.5</td><td>77.5</td><td>75.0</td><td>50.0</td><td>60.0</td><td>47.5</td><td>55.0</td><td>40.0</td><td>58.4</td></tr>
                 <tr><th scope="row">SC-L2</th><td>37.5</td><td>57.5</td><td>57.5</td><td>52.5</td><td>57.5</td><td>50.0</td><td>55.0</td><td>40.0</td><td>50.9</td></tr>
                 <tr><th scope="row">SC-Cos</th><td>52.5</td><td>65.0</td><td>77.5</td><td><u>65.0</u></td><td>55.0</td><td>60.0</td><td>65.0</td><td>47.5</td><td>60.9</td></tr>
-                <tr><th scope="row">SC-H</th><td>57.5</td><td><strong>82.5</strong></td><td>70.0</td><td>50.0</td><td>75.0</td><td><u>77.5</u></td><td>62.5</td><td>57.5</td><td>66.6</td></tr>
+                <tr><th scope="row">SC-H</th><td>57.5</td><td><u>82.5</u></td><td>70.0</td><td>50.0</td><td>75.0</td><td><u>77.5</u></td><td>62.5</td><td>57.5</td><td>66.6</td></tr>
                 <tr><th scope="row">SC-Cov</th><td>47.5</td><td>52.5</td><td>57.5</td><td>52.5</td><td>62.5</td><td>60.0</td><td>62.5</td><td>60.0</td><td>56.9</td></tr>
-                <tr><th scope="row">MF</th><td><strong>80.0</strong></td><td><strong>82.5</strong></td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td><u>72.5</u></td><td>62.5</td><td>70.9</td></tr>
+                <tr><th scope="row">MF</th><td><strong>80.0</strong></td><td><strong>92.5</strong></td><td>67.5</td><td>62.5</td><td>72.5</td><td>67.5</td><td><u>72.5</u></td><td>62.5</td><td>72.2</td></tr>
                 <tr><th scope="row">DM1</th><td>70.0</td><td>80.0</td><td><u>82.5</u></td><td><u>65.0</u></td><td><u>80.0</u></td><td>75.0</td><td>67.5</td><td>60.0</td><td><u>72.5</u></td></tr>
-                <tr><th scope="row"><strong>Ours</strong></th><td><u>79.0</u></td><td><u>82.0</u></td><td><strong>85.5</strong></td><td><strong>79.5</strong></td><td><strong>82.0</strong></td><td><strong>78.5</strong></td><td><strong>85.5</strong></td><td><strong>82.5</strong></td><td><strong>81.8</strong></td></tr>
+                <tr><th scope="row"><strong>MGMFlow</strong><span class="ours"> (ours)</span></th><td><u>79.0</u></td><td>82.0</td><td><strong>85.5</strong></td><td><strong>79.5</strong></td><td><strong>82.0</strong></td><td><strong>78.5</strong></td><td><strong>85.5</strong></td><td><strong>82.5</strong></td><td><strong>81.8</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -330,51 +369,55 @@
                 <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">5</th><th scope="col">8</th><th scope="col">16</th><th scope="col">32</th><th scope="col">64</th><th scope="col">128</th><th scope="col"><strong>Avg</strong></th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">RF</th><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>33.0</td><td>19.0</td><td>27.0</td><td>19.4</td></tr>
+                <tr><th scope="row">RF</th><td>8.0</td><td>12.0</td><td>10.0</td><td>23.0</td><td>23.0</td><td>21.0</td><td>19.0</td><td>27.0</td><td>17.9</td></tr>
                 <tr><th scope="row">SC</th><td>20.0</td><td>18.0</td><td>19.0</td><td>30.0</td><td>23.0</td><td>21.0</td><td>29.0</td><td>18.0</td><td>22.3</td></tr>
                 <tr><th scope="row">SC-L2</th><td>27.0</td><td>0.0</td><td>0.0</td><td>1.0</td><td>25.0</td><td>33.0</td><td><strong>43.0</strong></td><td>38.0</td><td>20.9</td></tr>
                 <tr><th scope="row">SC-Cos</th><td>5.0</td><td>8.0</td><td>19.0</td><td>15.0</td><td>18.0</td><td>16.0</td><td>14.0</td><td>19.0</td><td>14.3</td></tr>
                 <tr><th scope="row">SC-H</th><td>13.0</td><td>21.0</td><td>30.0</td><td>31.0</td><td>24.0</td><td>31.0</td><td>26.0</td><td>35.0</td><td>26.4</td></tr>
                 <tr><th scope="row">SC-Cov</th><td>6.0</td><td>8.0</td><td>9.0</td><td>4.0</td><td>8.0</td><td>21.0</td><td>35.0</td><td>28.0</td><td>14.9</td></tr>
-                <tr><th scope="row">MF</th><td><u>35.0</u></td><td><u>32.0</u></td><td><u>39.0</u></td><td><u>43.0</u></td><td><strong>48.0</strong></td><td>36.0</td><td><u>39.0</u></td><td>36.0</td><td>38.5</td></tr>
-                <tr><th scope="row">DM1</th><td>31.0</td><td><strong>46.0</strong></td><td>34.0</td><td>38.0</td><td><u>46.0</u></td><td><strong>45.0</strong></td><td>33.0</td><td><u>41.0</u></td><td><u>39.3</u></td></tr>
-                <tr><th scope="row"><strong>Ours</strong></th><td><strong>55.0</strong></td><td><strong>46.0</strong></td><td><strong>50.0</strong></td><td><strong>46.0</strong></td><td><u>46.0</u></td><td><u>41.0</u></td><td>38.0</td><td><strong>43.0</strong></td><td><strong>45.6</strong></td></tr>
+                <tr><th scope="row">MF</th><td><u>35.0</u></td><td><u>32.0</u></td><td><u>39.0</u></td><td><u>43.0</u></td><td><u>48.0</u></td><td>36.0</td><td><u>39.0</u></td><td>36.0</td><td>38.5</td></tr>
+                <tr><th scope="row">DM1</th><td>31.0</td><td><strong>46.0</strong></td><td>34.0</td><td>38.0</td><td><strong>58.0</strong></td><td><strong>45.0</strong></td><td>33.0</td><td><u>41.0</u></td><td><u>40.8</u></td></tr>
+                <tr><th scope="row"><strong>MGMFlow</strong><span class="ours"> (ours)</span></th><td><strong>55.0</strong></td><td><strong>46.0</strong></td><td><strong>50.0</strong></td><td><strong>46.0</strong></td><td>46.0</td><td><u>41.0</u></td><td>38.0</td><td><strong>43.0</strong></td><td><strong>45.6</strong></td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <figcaption>
           <strong>Table 1</strong>
-          Comparison against state-of-the-art methods at different NFE settings on RoboMimic. We report success rates (%) for four tasks with 100 expert demonstrations per task.
+          Success rates (%) on four RoboMimic tasks with 100 expert demonstrations per task.
+          Each column corresponds to a different number of function evaluations (NFE) per action sequence. Avg is the average across all eight settings.
+          <b>Bold</b> and <u>underlined</u> values indicate the best and second-best results in each column, respectively.
         </figcaption>
       </figure>
 
       <figure class="benchmark" id="mimicgen">
         <div class="table-scroll" role="region" aria-label="MimicGen" tabindex="0">
-          <table aria-label="MimicGen success rates (%) by method">
+          <table aria-label="MimicGen task scores (%) by method">
             <thead>
-              <tr><th scope="col"><strong>Method</strong></th><th scope="col">EquiDiff</th><th scope="col">DP-C</th><th scope="col">DP-T</th><th scope="col">DP3</th><th scope="col">ACT</th><th scope="col">Eff.Flow</th><th scope="col"><strong>Ours</strong></th></tr>
+              <tr><th scope="col"><strong>Method</strong></th><th scope="col">EquiDiff</th><th scope="col">DP-C</th><th scope="col">DP-T</th><th scope="col">DP3</th><th scope="col">ACT</th><th scope="col">Eff.Flow</th><th scope="col"><strong>MGMFlow</strong><span class="ours"> (ours)</span></th></tr>
             </thead>
             <tbody class="settings">
-              <tr><th scope="row">Obs</th><td>RGB</td><td>RGB</td><td>RGB</td><td>PCD</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
-              <tr><th scope="row">NFE</th><td>100</td><td>100</td><td>100</td><td>10</td><td>1</td><td>5</td><td>5</td></tr>
+              <tr><th scope="row"><abbr title="Observation modality">Obs</abbr></th><td>RGB</td><td>RGB</td><td>RGB</td><td>PCD</td><td>RGB</td><td>RGB</td><td>RGB</td></tr>
+              <tr><th scope="row"><abbr title="Number of function evaluations">NFE</abbr></th><td>100</td><td>100</td><td>100</td><td>10</td><td>1</td><td>5</td><td>5</td></tr>
             </tbody>
             <tbody>
-              <tr><th scope="row">Stack D1</th><td>93.3</td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td><strong>94.0</strong></td></tr>
-              <tr><th scope="row">Square D2</th><td>25.3</td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td><strong>30.0</strong></td></tr>
-              <tr><th scope="row">Stack Three D1</th><td>54.7</td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td><strong>56.0</strong></td></tr>
-              <tr><th scope="row">Mug Cln. D1</th><td>49.3</td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td><strong>50.0</strong></td><td>41.3</td></tr>
-              <tr><th scope="row">3 Pc. Asm. D2</th><td>15.3</td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td><strong>22.7</strong></td></tr>
-              <tr><th scope="row">Nut Asmn. D0</th><td><strong>74.0</strong></td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td>73.7</td></tr>
-              <tr><th scope="row">Pick Place D0</th><td>41.7</td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td><strong>53.0</strong></td></tr>
-              <tr><th scope="row">Coffee Pre. D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td>82.7</td><td><strong>83.3</strong></td></tr>
-              <tr><th scope="row"><strong>Avg</strong></th><td>53.8</td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td><strong>56.8</strong></td></tr>
+              <tr><th scope="row">Stack D1</th><td><u>93.3</u></td><td>76.0</td><td>51.3</td><td>69.3</td><td>34.7</td><td>86.7</td><td><strong>94.0</strong></td></tr>
+              <tr><th scope="row">Square D2</th><td><u>25.3</u></td><td>8.0</td><td>4.7</td><td>6.7</td><td>6.0</td><td>22.0</td><td><strong>30.0</strong></td></tr>
+              <tr><th scope="row">Stack Three D1</th><td><u>54.7</u></td><td>38.0</td><td>16.7</td><td>7.3</td><td>6.0</td><td>50.0</td><td><strong>56.0</strong></td></tr>
+              <tr><th scope="row">Mug Cleanup D1</th><td><u>49.3</u></td><td>42.7</td><td>30.0</td><td>21.3</td><td>23.3</td><td><strong>50.0</strong></td><td>41.3</td></tr>
+              <tr><th scope="row">Three Piece Assembly D2</th><td><u>15.3</u></td><td>4.0</td><td>0.7</td><td>0.0</td><td>0.0</td><td>10.7</td><td><strong>22.7</strong></td></tr>
+              <tr><th scope="row">Nut Assembly D0</th><td><strong>74.0</strong></td><td>54.7</td><td>30.7</td><td>15.7</td><td>42.3</td><td>62.3</td><td><u>73.7</u></td></tr>
+              <tr><th scope="row">Pick Place D0</th><td><u>41.7</u></td><td>35.3</td><td>14.7</td><td>11.7</td><td>7.2</td><td>41.2</td><td><strong>53.0</strong></td></tr>
+              <tr><th scope="row">Coffee Preparation D1</th><td>76.7</td><td>65.3</td><td>38.0</td><td>10.0</td><td>32.0</td><td><u>82.7</u></td><td><strong>83.3</strong></td></tr>
+              <tr><th scope="row"><strong>Avg</strong></th><td><u>53.8</u></td><td>40.5</td><td>23.4</td><td>17.8</td><td>18.9</td><td>50.7</td><td><strong>56.8</strong></td></tr>
             </tbody>
           </table>
         </div>
         <figcaption>
           <strong>Table 2</strong>
-          Comparison against state-of-the-art methods on MimicGen. We report success rates (%) for eight tasks with 100 expert demonstrations per task.
+          Results (%) on eight MimicGen tasks with 100 expert demonstrations per task, averaged over three random seeds.
+          Nut Assembly D0 and Pick Place D0 award partial credit for the fraction of objects manipulated correctly.
+          <b>Bold</b> and <u>underlined</u> values indicate the best and second-best results in each row, respectively.
         </figcaption>
       </figure>
     </section>

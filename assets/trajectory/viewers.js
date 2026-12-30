@@ -66,7 +66,7 @@
       const thumb = document.createElement('span');
       thumb.className = 'thumb';
       thumb.style.setProperty('--x', -90 * (i % 4) + 'px');
-      thumb.style.setProperty('--y', i < 4 ? '-15px' : '-115px');
+      thumb.style.setProperty('--y', i < 4 ? '-16px' : '-110px');
       button.append(thumb, name);
       button.onclick = () => select(i);
       choices.append(button);
@@ -78,7 +78,20 @@
       viewer.querySelector('#task-name').textContent = task.name;
       buttons.forEach((button, j) => button.setAttribute('aria-pressed', i === j));
       // Plotly updates legend visibility and camera settings in place.
-      return draw(task.traces.map(t => ({ ...t, visible: true })), structuredClone(task.scene), task.id);
+      const traces = structuredClone(task.traces);
+      for (const trace of traces) {
+        trace.visible = true;
+        const color = trace.legendgroup === 'Expert' ? '#8f4a76' : '#117181';
+        if (trace.line) trace.line.color = color;
+        if (trace.marker && trace.legendgroup) {
+          trace.marker.color = color;
+          trace.marker.symbol = 'square';
+        } else if (trace.marker) {
+          trace.marker.color = '#172734';
+          trace.marker.line = { color: 'white', width: 1 };
+        }
+      }
+      return draw(traces, structuredClone(task.scene), task.id);
     }
     menu.onchange = () => select(menu.selectedIndex);
     return select(0);

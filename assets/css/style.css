@@ -137,9 +137,9 @@ select {
 /* Each preview shows its matching panel of the original two-row figure. */
 .thumb {
   width: 90px;
-  height: 83px;
+  height: 70px;
   margin-bottom: 2px;
-  background: url("../trajectory/all-tasks.webp") no-repeat;
+  background: url("../trajectory/all-tasks.webp?v=eda8fb9e") no-repeat;
   background-size: 360px auto;
   background-position: var(--x) var(--y);
   mix-blend-mode: multiply;
@@ -154,7 +154,7 @@ select {
   margin: auto;
   width: 148px;
   aspect-ratio: 1;
-  background: url("../trajectory/gripper-timing.webp") no-repeat;
+  background: url("../trajectory/gripper-timing.webp?v=405fd2aa") no-repeat;
   background-size: 460% auto;
   background-position: 3.58% 22.26%;
 }
@@ -162,11 +162,53 @@ select {
 .scene.layouts {
   width: 114px;
   aspect-ratio: 124 / 261;
-  background-image: url("../trajectory/scene-layouts.webp");
+  background-image: url("../trajectory/scene-layouts.webp?v=029c21a8");
   background-position: 50.8% 15.5%;
   background-size: 790% auto;
 }
 .scene.layouts.mug { background-position-y: 85.6%; }
+
+/* Case study */
+#inference-time figcaption, .study-guide { font-size: .9375rem; color: var(--subtle); }
+.study-guide { margin-top: .65rem; }
+#case-study { scroll-margin-top: 1.5rem; }
+.study-data { margin-top: 30px; }
+.section-line, .download { display: flex; align-items: center; }
+.section-line { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.download { gap: .45rem; font-size: .95rem; min-height: 32px; }
+.download svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+.study-data table {
+  width: 100%;
+  margin-block: 14px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.study-data :is(th, td) { padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.study-data th { font-weight: 600; }
+.study-data th:first-child { text-align: left; }
+.study-data tbody th { font-weight: 400; }
+.study-data thead { background: var(--pale); }
+.study-data p { margin-top: 10px; }
+.study-data details { margin-top: 12px; }
+.study-data summary { cursor: pointer; color: var(--blue); padding-block: 5px; }
+.study-data summary:hover { text-decoration: underline; }
+@media (max-width: 38rem) {
+  .study-data table { table-layout: fixed; font-size: .875rem; line-height: 1.35; }
+  .study-data :is(th, td) { padding: 8px 4px; overflow-wrap: anywhere; }
+  .study-data th:first-child { width: 42%; }
+  .study-data thead th { text-wrap: balance; }
+  .study-data thead th:nth-child(2) { width: 24%; }
+  .study-data h3 { font-size: 1.175rem; }
+}
 
 /* Simulation videos */
 .simulations { margin-block: 24px 36px; }
@@ -257,7 +299,7 @@ body:has(.demo-player[open]) { overflow: hidden; }
 .robomimic-grid .table-scroll:nth-child(n+3) { border-top: 1px solid #333; }
 .table-scroll { overflow-x: auto; scrollbar-width: thin; }
 .benchmark table { border-spacing: 0; margin-inline: auto; }
-.robomimic-grid table { width: 100%; }
+.robomimic-grid table { width: 100%; font-size: min(1rem, 1em); }
 .benchmark :is(th, td) {
   padding: 0 .17em;
   text-align: center;
@@ -277,6 +319,11 @@ body:has(.demo-player[open]) { overflow: hidden; }
 }
 .benchmark tbody tr:first-child > * { padding-top: .18em; }
 .benchmark tbody tr:last-child > * { padding-bottom: .22em; }
+.benchmark .ours { font-size: .85em; }
+.benchmark abbr { text-decoration: none; }
+@media (max-width: 65rem) {
+  .benchmark .ours { display: none; }
+}
 .benchmark u { text-underline-offset: .14em; text-decoration-thickness: 1px; }
 #mimicgen table { border-block: 2px solid currentColor; }
 #mimicgen :is(th, td) { padding-inline: .34em; }
@@ -294,8 +341,8 @@ body:has(.demo-player[open]) { overflow: hidden; }
   .benchmark table { font-size: clamp(.875rem, 3.9vw, 1rem); }
   .benchmark :is(th, td) { padding-inline: .13em; }
   #mimicgen table { font-size: clamp(.875rem, 3.6vw, 1rem); }
-  #mimicgen :is(th, td) { padding-inline: .16em; }
-  #mimicgen th:first-child { min-width: 0; }
+  #mimicgen th:first-child { min-width: 0; width: 6em; white-space: normal; line-height: 1.15; padding-block: .25em; }
+  #mimicgen :is(th, td) { padding-inline: .10em; }
   .benchmark + .benchmark { margin-top: 32px; }
   .benchmark figcaption { text-align: left; }
 }
