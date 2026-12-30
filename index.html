@@ -80,10 +80,7 @@
                alt="MGMFlow on RoboMimic. Visual and proprioceptive features condition a Gaussian mixture over action sequences. The right panels show training and inference.">
         </a>
         <figcaption>
-          The diagram shows the RoboMimic architecture. A vision transformer encodes the camera images, and the robot state guides the selection of visual features.
-          Given the visual features, the current trajectory and the flow time, the multi-Gaussian reparameterization (MGR) module predicts a Gaussian mixture over complete action sequences.
-          Training combines the negative log-likelihood of the expert sequence with an adaptive loss on the mixture mean.
-          At inference, entropy-guided adaptive sampling (EGAS) blends the mixture mean with the mean of the highest-weight component to guide the Euler update without an extra network evaluation.
+          Overview of MGMFlow. At each step, MGR predicts a Gaussian mixture over action sequences given the current trajectory, observation history, and flow time. EGAS blends the mixture mean with the mean of the highest-weight component to update the trajectory.
         </figcaption>
       </figure>
     </section>
